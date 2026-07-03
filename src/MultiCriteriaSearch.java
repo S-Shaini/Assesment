@@ -7,11 +7,12 @@ public class MultiCriteriaSearch {
         String brand;
         double price;
         int quantity;
-        String Parts;
+        String category;
         int date;
         String image;
         int choice=0;
         int filterOptions=0;
+        boolean useCode=false,useItem=false,useBrand=false,usePrice=false,useQuantity=false,useCategory=false,useDate=false,useImage=false;
         while(true){
             System.out.println("Choose atleast 3 for your requirement");
             System.out.println("1.Code");
@@ -19,7 +20,7 @@ public class MultiCriteriaSearch {
             System.out.println("3.Brand");
             System.out.println("4.Price");
             System.out.println("5.Quantity");
-            System.out.println("6.Parts");
+            System.out.println("6.Category");
             System.out.println("7.Date");
             System.out.println("8.Image");
             System.out.println("9.Choose options");
@@ -41,45 +42,52 @@ public class MultiCriteriaSearch {
                     code = input.nextInt();
                     input.nextLine();
                     filterOptions++;
+                    useCode=true;
                     break;
                 case 2:
                     System.out.println("Enter the item:");
                     item = input.nextLine();
                     filterOptions++;
+                    useItem=true;
                     break;
                 case 3:
                     System.out.println("Enter the brand:");
                     brand = input.nextLine();
                     filterOptions++;
+                    useBrand=true;
                     break;
                 case 4:
                     System.out.println("Enter the price:");
                     price = input.nextDouble();
                     input.nextLine();
                     filterOptions++;
+                    usePrice=true;
                     break;
                 case 5:
                     System.out.println("Enter the quantity:");
                     quantity = input.nextInt();
                     input.nextLine();
                     filterOptions++;
+                    useQuantity=true;
                     break;
                 case 6:
-                    System.out.println("Enter the parts:");
-                    Parts = input.nextLine();
+                    System.out.println("Enter the category:");
+                    category = input.nextLine();
                     filterOptions++;
+                    useCategory=true;
                     break;
                 case 7:
                     System.out.println("Enter the date:");
                     date = input.nextInt();
                     input.nextLine();
                     filterOptions++;
+                    useDate=true;
                     break;
                 case 8:
                     System.out.println("Enter the image:");
                     image = input.nextLine();
                     filterOptions++;
-
+                    useImage=true;
                     break;
                 default:
                     System.out.println("Invalid choice. Choose atleast 3");
