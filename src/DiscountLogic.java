@@ -30,7 +30,7 @@ public class DiscountLogic {
                 cartTotal = cartTotal - synergydiscount;
                 System.out.println("Your final carttotal value is: " + cartTotal);
 
-            }
+            }git
         }
     }
 }
