@@ -19,7 +19,7 @@ public class DiscountLogic {
             System.out.println("Invalid. It can't be zero");
             return;
 
-            if (quantity >= 3){
+            if (quantity > 3){
                 System.out.println("You have got 5% bulk discount");
                 double bulkdiscount = subTotal * 0.05;
                 subTotal = subTotal - bulkdiscount;
