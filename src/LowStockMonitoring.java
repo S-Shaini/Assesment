@@ -11,7 +11,7 @@ public class LowStockMonitoring {
             }
         }
     }
-        public static void main(String[]args){
+        public static void main(String[]args) {
             Scanner s = new Scanner(System.in);
             System.out.println("Enter threshold value: ");
             while (!s.hasNextInt()) {
@@ -25,6 +25,9 @@ public class LowStockMonitoring {
                 s.nextLine();
             }
             int quantity = s.nextInt();
+
+            String result = stockStatus(threshold, quantity);
+            System.out.println(result);
             s.close();
         }
     }

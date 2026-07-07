@@ -1,5 +1,10 @@
 import java.util.Scanner;
 public class DiscountLogic {
+    public static double totalDiscount(double price,int quantity,boolean hasEnginepart,boolean hasElectricalpart){
+        if(quantity<=0){
+            return "Quantity can't be zero or negative";
+        }
+    }
     public static void main(String[] args) {
         int quantity;
         boolean hasEnginepart = false;
