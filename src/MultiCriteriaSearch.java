@@ -1,5 +1,24 @@
 import java.util.Scanner;
 public class MultiCriteriaSearch {
+    public static boolean Criteria(int code, String item, String brand,
+    double price, int quantity, String category, int date,
+    boolean matchCode,int finalCode,boolean matchItem,String finalItem,boolean matchBrand,String finalBrand, boolean matchPrice,double finalPrice,boolean matchQuantity,int finalQuantity,boolean matchCategory,String finalCategory,boolean matchDate,int finalDate){
+    if(matchCode && code != finalCode)
+        return false;
+    if(matchItem && !item.equals(finalItem))
+        return false;
+    if(matchBrand && !brand.equals(finalBrand))
+        return false;
+    if(matchPrice && price != finalPrice)
+        return false;
+    if(matchQuantity && quantity != finalQuantity)
+        return false;
+    if(matchCategory && !category.equals(finalCategory))
+        return false;
+    if(matchDate && date != finalDate)
+        return false;
+    return true;
+    }
     public static void main(String[] args){
         Scanner input = new Scanner(System.in);
         int code;
@@ -9,10 +28,9 @@ public class MultiCriteriaSearch {
         int quantity;
         String category;
         int date;
-        String image;
         int choice=0;
         int filterOptions=0;
-        boolean useCode=false,useItem=false,useBrand=false,usePrice=false,useQuantity=false,useCategory=false,useDate=false,useImage=false;
+        boolean useCode=false,useItem=false,useBrand=false,usePrice=false,useQuantity=false,useCategory=false,useDate=false;
         while(true){
             System.out.println("Choose atleast 3 for your requirement");
             System.out.println("1.Code");
@@ -22,8 +40,7 @@ public class MultiCriteriaSearch {
             System.out.println("5.Quantity");
             System.out.println("6.Category");
             System.out.println("7.Date");
-            System.out.println("8.Image");
-            System.out.println("9.Choose options");
+            System.out.println("8.Choose options");
             System.out.println("Enter your choice");
             choice = input.nextInt();
             input.nextLine();
@@ -82,12 +99,6 @@ public class MultiCriteriaSearch {
                     input.nextLine();
                     filterOptions++;
                     useDate=true;
-                    break;
-                case 8:
-                    System.out.println("Enter the image:");
-                    image = input.nextLine();
-                    filterOptions++;
-                    useImage=true;
                     break;
                 default:
                     System.out.println("Invalid choice. Choose atleast 3");
