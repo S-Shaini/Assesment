@@ -1,6 +1,25 @@
-import java.util.Scanner;
 public class LowStockMonitoring {
-    public static String stockStatus(int threshold, int quantity) {
+    private int threshold;
+
+    public LowStockMonitoring(int thresholdValue) {
+        if (thresholdValue < 0) {
+            this.threshold = 0;
+        } else {
+            this.threshold = thresholdValue;
+        }
+    }
+
+    public void updateThresholdValue(int updatedThreshold) {
+        if (updatedThreshold >= 0) {
+            this.threshold = updatedThreshold;
+        }
+    }
+
+    public int getThresholdValue() {
+        return this.threshold;
+    }
+
+    public String stockStatus(int quantity) {
         if (threshold < 0 || quantity < 0) {
             return "It can't be a negative number";
         } else {
@@ -11,24 +30,4 @@ public class LowStockMonitoring {
             }
         }
     }
-        public static void main(String[]args) {
-            Scanner s = new Scanner(System.in);
-            System.out.println("Enter threshold value: ");
-            while (!s.hasNextInt()) {
-                System.out.println("Invalid.It's not a Integer!");
-                s.nextLine();
-            }
-            int threshold = s.nextInt();
-            System.out.println("Enter quantity: ");
-            while (!s.hasNextInt()) {
-                System.out.println("Invalid.It's not a Integer!");
-                s.nextLine();
-            }
-            int quantity = s.nextInt();
-
-            String result = stockStatus(threshold, quantity);
-            System.out.println(result);
-            s.close();
-        }
-    }
-
+}
