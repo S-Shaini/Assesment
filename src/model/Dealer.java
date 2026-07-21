@@ -1,13 +1,13 @@
 package model;
 
-public class Dealers {
+public class Dealer {
     private String dealerCode;
     private String company;
     private String phoneNo;
     private String location;
-    public Dealers(){}
+    public Dealer(){}
 
-    public Dealers(String dealerCode, String company, String phoneNo, String location) {
+    public Dealer(String dealerCode, String company, String phoneNo, String location) {
         this.dealerCode = dealerCode;
         this.company = company;
         this.phoneNo = phoneNo;

@@ -1,6 +1,6 @@
 package model;
 
-public class SpareParts {
+public class SparePart {
     private String code;
     private String item;
     private String brand;
@@ -9,9 +9,9 @@ public class SpareParts {
     private String category;
     private String date;
     private String image;
-    public SpareParts(){}
+    public SparePart(){}
 
-        public SpareParts(String code, String item, String brand, double price, int quantity, String category, String
+        public SparePart(String code, String item, String brand, double price, int quantity, String category, String
         date, String image){
             this.code = code;
             this.item = item;
