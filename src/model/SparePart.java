@@ -23,43 +23,48 @@ public class SparePart {
             this.image = image;
         }
         public String getCode(){
-            return code;
+        return code;
         }
         public void setCode(String code){
-            this.code = code;
+
+        this.code = code;
         }
         public String getItem(){
-            return item;
+
+        return item;
         }
         public void setItem(String item){
-            this.item = item;
+
+        this.item = item;
         }
         public String getBrand(){
-            return brand;
+
+        return brand;
         }
         public void setBrand(String brand){
-            this.brand = brand;
+
+        this.brand = brand;
         }
         public double getPrice(){
-            return price;
+        return price;
         }
         public void setPrice(double price){
-            this.price = price;
+        this.price = price;
         }
         public int getQuantity(){
-            return quantity;
+        return quantity;
         }
         public void setQuantity(int quantity){
-            this.quantity = quantity;
+        this.quantity = quantity;
         }
         public String getCategory(){
-            return category;
+        return category;
         }
         public void setCategory(String category){
-            this.category = category;
+        this.category = category;
         }
-        public String getDate(){
-            return date;
+        public String getDate() {
+        return date;
         }
         public void setDate(String date){
             this.date = date;
