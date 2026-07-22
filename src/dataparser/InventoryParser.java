@@ -1,0 +1,113 @@
+package dataparser;
+import model.SparePart;
+import java.io.File;
+import java.io.IOException;
+import java.util.Scanner;
+public class InventoryParser {
+    public String[] splitData(String data) {
+        String cleaned = data.replace("|", ",");
+        cleaned = cleaned.replace(";", ",");
+        String[] values = cleaned.split(",", -1);
+
+        for (int i = 0; i < values.length; i++) {
+            values[i] = values[i].trim();
+        }
+        if (values.length == 9) {
+            String mergeDate = values[6] + ", " + values[7];
+            String[] finalValues = new String[8];
+            finalValues[0] = values[0];
+            finalValues[1] = values[1];
+            finalValues[2] = values[2];
+            finalValues[3] = values[3];
+            finalValues[4] = values[4];
+            finalValues[5] = values[5];
+            finalValues[6] = mergeDate;
+            finalValues[7] = values[8];
+            return finalValues;
+        }
+        return values;
+    }
+
+    public SparePart createSparePart(String[] values) {
+        String code = values[0].trim();
+        if (code.equals("")) {
+            return null;
+        }
+        String name = values[1].trim();
+        if (name.equals("")) {
+            name = "Not found";
+        }
+        String brand = values[2].trim();
+        if (brand.equals("")) {
+            brand = "Not found";
+        }
+
+        String price = values[3].trim();
+        price = price.replace("Rs.", "");
+        price = price.replace("Rs", "");
+        price = price.trim();
+        if (price.equals("")) {
+            return null;
+        }
+        double finalPrice = Double.parseDouble(price);
+
+        String quantity = values[4].trim();
+        if (quantity.equals("")) {
+            return null;
+        }
+        int finalQuantity = Integer.parseInt(quantity);
+
+        String category = values[5].trim();
+        if (category.equals("")) {
+            category = "Not found";
+        } else {
+            category = category.toUpperCase();
+        }
+        String date = values[6].trim();
+        if (date.equals("")) {
+            date = "Not found";
+        }
+
+        String image = "";
+        if (values.length > 7) {
+            image = values[7].trim();
+        }
+
+        SparePart item = new SparePart(code, name, brand, finalPrice, finalQuantity, category, date, image);
+        return item;
+    }
+
+    public SparePart[] loadInventory(String filePath) {
+        SparePart[] tempArray = new SparePart[50];
+        int count = 0;
+
+        try {
+            File file = new File(filePath);
+            Scanner fileReader = new Scanner(file);
+
+            while (fileReader.hasNextLine()) {
+                String line = fileReader.nextLine();
+                if (!line.trim().equals("")) {
+                    String[] values = splitData(line);
+                    SparePart part = createSparePart(values);
+                    if (part != null) {
+                        tempArray[count] = part;
+                        count++;
+                    }
+                }
+            }
+
+            fileReader.close();
+
+        } catch (IOException e) {
+            System.out.println("Error reading inventory file: " + e.getMessage());
+        }
+
+        SparePart[] result = new SparePart[count];
+        for (int i = 0; i < count; i++) {
+            result[i] = tempArray[i];
+        }
+        return result;
+    }
+}
+
