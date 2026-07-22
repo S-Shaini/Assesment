@@ -74,6 +74,17 @@ public class InventoryParser {
         }
 
         SparePart item = new SparePart(code, name, brand, finalPrice, finalQuantity, category, date, image);
+        int threshold = 20;
+        if (category.equals("BRAKES")) {
+            threshold=8;
+        }else if(category.equals("ENGINE")) {
+            threshold=4;
+        }else if (category.equals("ELECTRICAL")) {
+            threshold=10;
+        }else if (category.equals("BODYWORK")) {
+            threshold=15;
+        }
+        item.setLowStockThreshold(threshold);
         return item;
     }
 

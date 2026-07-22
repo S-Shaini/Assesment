@@ -75,5 +75,12 @@ public class SparePart {
         public void setImage(String image){
             this.image = image;
         }
+        private int lowStockThreshold;
+        public int getLowStockThreshold(){
+        return lowStockThreshold;
+        }
+        public void setLowStockThreshold(int lowStockThreshold){
+            this.lowStockThreshold = lowStockThreshold;
+        }
     }
 
