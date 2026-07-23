@@ -1,6 +1,5 @@
 package service;
 import model.SparePart;
-
 import java.util.Arrays;
 
 public class InventoryService {
