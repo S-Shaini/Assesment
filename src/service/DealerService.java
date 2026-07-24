@@ -5,6 +5,9 @@ import java.util.Random;
 public class DealerService {
 
     public Dealer[] randomDealers(Dealer[] allDealers, int count){
+        if (allDealers.length < count) {
+            return allDealers;
+        }
         Dealer[] selected = new Dealer[count];
         int[] chosenIndexes = new int[count];
         for (int i = 0; i < chosenIndexes.length; i++) {

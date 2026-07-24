@@ -27,6 +27,41 @@ public class InventoryParser {
         }
         return values;
     }
+    public int textToInt(String text) {
+        int result = 0;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c < '0' || c > '9') {
+                return -1;
+            }
+            int digit = c - '0';
+            result = result * 10 + digit;
+        }
+        return result;
+    }
+
+    public double textToDouble(String text) {
+        int dotIndex = text.indexOf('.');
+        if (dotIndex == -1) {
+            int whole = textToInt(text);
+            if (whole == -1) {
+                return -1;
+            }
+            return whole;
+        }
+        String wholePart = text.substring(0, dotIndex);
+        String fractionPart = text.substring(dotIndex + 1);
+        int whole = textToInt(wholePart);
+        int fraction = textToInt(fractionPart);
+        if (whole == -1 || fraction == -1) {
+            return -1;
+        }
+        double fractionValue = fraction;
+        for (int i = 0; i < fractionPart.length(); i++) {
+            fractionValue = fractionValue / 10;
+        }
+        return whole + fractionValue;
+    }
 
     public SparePart createSparePart(String[] values) {
         String code = values[0].trim();
@@ -49,13 +84,19 @@ public class InventoryParser {
         if (price.equals("")) {
             return null;
         }
-        double finalPrice = Double.parseDouble(price);
+        double finalPrice = textToDouble(price);
+        if (finalPrice == -1) {
+            return null;
+        }
 
         String quantity = values[4].trim();
         if (quantity.equals("")) {
             return null;
         }
-        int finalQuantity = Integer.parseInt(quantity);
+        int finalQuantity = textToInt(quantity);
+        if (finalQuantity == -1) {
+            return null;
+        }
 
         String category = values[5].trim();
         if (category.equals("")) {
@@ -75,7 +116,10 @@ public class InventoryParser {
 
         SparePart item = new SparePart(code, name, brand, finalPrice, finalQuantity, category, date, image);
         if (values.length > 8 && !values[8].trim().equals("")) {
-            int savedThreshold = Integer.parseInt(values[8].trim());
+            int savedThreshold = textToInt(values[8].trim());
+            if (savedThreshold == -1) {
+                savedThreshold = 20;
+            }
             item.setLowStockThreshold(savedThreshold);
         } else {
             int threshold = 20;

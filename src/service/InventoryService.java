@@ -17,6 +17,14 @@ public class InventoryService {
         }
         return result;
     }
+    public boolean isDuplicateCode(SparePart[] allItems, String code) {
+        for (int i = 0; i < allItems.length; i++) {
+            if (allItems[i].getCode().equalsIgnoreCase(code)) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     public SparePart[] searchItems(SparePart[] allItems, String category, double minPrice, double maxPrice, String keyword) {
         SparePart[] tempArray = new SparePart[allItems.length];
