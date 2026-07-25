@@ -9,6 +9,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.control.Button;
 import model.SparePart;
 import dataparser.InventoryParser;
 import service.InventoryService;
@@ -61,6 +62,9 @@ public class Main extends Application {
         BorderPane layout = new BorderPane();
         layout.setCenter(table);
         layout.setBottom(totalLabel);
+
+        Button addButton = new Button("Add Part");
+        layout.setTop(addButton);
 
         Scene scene = new Scene(layout, 700, 430);
         primaryStage.setTitle("Malabe Spares Depot");
