@@ -252,6 +252,48 @@ public class MainController {
                 errorLabel.setText("Part updated successfully!");
             }
         });
+        @FXML
+        public void handleLowStock() {
+            SparePart[] currentArray = new SparePart[tableData.size()];
+            for (int i = 0; i < tableData.size(); i++) {
+                currentArray[i] = (SparePart) tableData.get(i);
+            }
+
+            SparePart[] lowStockItems = service.getLowStockItems(currentArray);
+
+            TableView lowStockTable = new TableView();
+
+            TableColumn lowCodeCol = new TableColumn("Code");
+            lowCodeCol.setCellValueFactory(new PropertyValueFactory("code"));
+            TableColumn lowNameCol = new TableColumn("Item");
+            lowNameCol.setCellValueFactory(new PropertyValueFactory("item"));
+            TableColumn lowQuantityCol = new TableColumn("Quantity");
+            lowQuantityCol.setCellValueFactory(new PropertyValueFactory("quantity"));
+            TableColumn lowThresholdCol = new TableColumn("Threshold");
+            lowThresholdCol.setCellValueFactory(new PropertyValueFactory("lowStockThreshold"));
+
+            lowStockTable.getColumns().add(lowCodeCol);
+            lowStockTable.getColumns().add(lowNameCol);
+            lowStockTable.getColumns().add(lowQuantityCol);
+            lowStockTable.getColumns().add(lowThresholdCol);
+
+            ObservableList lowStockData = FXCollections.observableArrayList();
+            for (int i = 0; i < lowStockItems.length; i++) {
+                lowStockData.add(lowStockItems[i]);
+            }
+            lowStockTable.setItems(lowStockData);
+
+            Label countLabel = new Label("Low stock items: " + lowStockItems.length);
+
+            VBox layout2 = new VBox(8);
+            layout2.getChildren().add(countLabel);
+            layout2.getChildren().add(lowStockTable);
+
+            Stage lowStockStage = new Stage();
+            lowStockStage.setTitle("Low Stock Items");
+            lowStockStage.setScene(new Scene(layout2, 450, 350));
+            lowStockStage.show();
+        }
 
         Stage formStage = new Stage();
         formStage.setTitle("Update Part");
