@@ -13,7 +13,7 @@
 
     <Button fx:id="addButton" text="Add Part" layoutX="10.0" layoutY="10.0" onAction="#handleAddPart" />
     <Button fx:id="deleteButton" text="Delete Selected" layoutX="100.0" layoutY="10.0" onAction="#handleDeletePart" />
-
+    <Button fx:id="updateButton" text="Update Selected" layoutX="230.0" layoutY="10.0" onAction="#handleUpdatePart" />
     <TableView fx:id="table" layoutX="10.0" layoutY="45.0" prefWidth="680.0" prefHeight="360.0">
         <columns>
             <TableColumn fx:id="codeCol" text="Code" prefWidth="60.0" />

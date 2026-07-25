@@ -172,4 +172,90 @@ public class MainController {
             storage.auditLog("DELETE_PART", selected.getCode(), selected.getQuantity(), "audit_log.txt");
         }
     }
+    @FXML
+    public void handleUpdatePart() {
+        SparePart selected = (SparePart) table.getSelectionModel().getSelectedItem();
+
+        if (selected == null) {
+            System.out.println("No part selected to update");
+            return;
+        }
+
+        TextField codeField = new TextField(selected.getCode());
+        TextField nameField = new TextField(selected.getItem());
+        TextField brandField = new TextField(selected.getBrand());
+        TextField priceField = new TextField(String.valueOf(selected.getPrice()));
+        TextField quantityField = new TextField(String.valueOf(selected.getQuantity()));
+        TextField categoryField = new TextField(selected.getCategory());
+        TextField dateField = new TextField(selected.getDate());
+        TextField imageField = new TextField(selected.getImage());
+
+        VBox form = new VBox(8);
+        form.getChildren().add(new Label("Code:"));
+        form.getChildren().add(codeField);
+        form.getChildren().add(new Label("Name:"));
+        form.getChildren().add(nameField);
+        form.getChildren().add(new Label("Brand:"));
+        form.getChildren().add(brandField);
+        form.getChildren().add(new Label("Price:"));
+        form.getChildren().add(priceField);
+        form.getChildren().add(new Label("Quantity:"));
+        form.getChildren().add(quantityField);
+        form.getChildren().add(new Label("Category:"));
+        form.getChildren().add(categoryField);
+        form.getChildren().add(new Label("Date:"));
+        form.getChildren().add(dateField);
+        form.getChildren().add(new Label("Image:"));
+        form.getChildren().add(imageField);
+
+        Button saveButton = new Button("Save Changes");
+        Label errorLabel = new Label("");
+        form.getChildren().add(saveButton);
+        form.getChildren().add(errorLabel);
+
+        saveButton.setOnAction(saveEvent -> {
+            String[] values = new String[8];
+            values[0] = codeField.getText();
+            values[1] = nameField.getText();
+            values[2] = brandField.getText();
+            values[3] = priceField.getText();
+            values[4] = quantityField.getText();
+            values[5] = categoryField.getText();
+            values[6] = dateField.getText();
+            values[7] = imageField.getText();
+
+            SparePart updatedPart = parser.createSparePart(values);
+
+            if (updatedPart == null) {
+                errorLabel.setText("Invalid data - check code, price, and quantity");
+            } else {
+                selected.setCode(updatedPart.getCode());
+                selected.setItem(updatedPart.getItem());
+                selected.setBrand(updatedPart.getBrand());
+                selected.setPrice(updatedPart.getPrice());
+                selected.setQuantity(updatedPart.getQuantity());
+                selected.setCategory(updatedPart.getCategory());
+                selected.setDate(updatedPart.getDate());
+                selected.setImage(updatedPart.getImage());
+                selected.setLowStockThreshold(updatedPart.getLowStockThreshold());
+
+                table.refresh();
+                updateTotalLabel();
+
+                SparePart[] currentArray = new SparePart[tableData.size()];
+                for (int i = 0; i < tableData.size(); i++) {
+                    currentArray[i] = (SparePart) tableData.get(i);
+                }
+                storage.saveInventory(currentArray, "inventory.txt");
+                storage.auditLog("UPDATE_PART", updatedPart.getCode(), updatedPart.getQuantity(), "audit_log.txt");
+
+                errorLabel.setText("Part updated successfully!");
+            }
+        });
+
+        Stage formStage = new Stage();
+        formStage.setTitle("Update Part");
+        formStage.setScene(new Scene(form, 320, 650));
+        formStage.show();
+    }
 }
