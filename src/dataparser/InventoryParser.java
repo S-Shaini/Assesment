@@ -12,30 +12,52 @@ public class InventoryParser {
         for (int i = 0; i < values.length; i++) {
             values[i] = values[i].trim();
         }
+
         if (values.length == 9) {
-            String mergeDate = values[6] + ", " + values[7];
-            String[] finalValues = new String[8];
-            finalValues[0] = values[0];
-            finalValues[1] = values[1];
-            finalValues[2] = values[2];
-            finalValues[3] = values[3];
-            finalValues[4] = values[4];
-            finalValues[5] = values[5];
-            finalValues[6] = mergeDate;
-            finalValues[7] = values[8];
-            return finalValues;
+            boolean lastFieldIsNumber = isWholeNumber(values[8]);
+
+            if (!lastFieldIsNumber) {
+                String mergeDate = values[6] + ", " + values[7];
+                String[] finalValues = new String[8];
+                finalValues[0] = values[0];
+                finalValues[1] = values[1];
+                finalValues[2] = values[2];
+                finalValues[3] = values[3];
+                finalValues[4] = values[4];
+                finalValues[5] = values[5];
+                finalValues[6] = mergeDate;
+                finalValues[7] = values[8];
+                return finalValues;
+            }
         }
+
         return values;
     }
+
+    private boolean isWholeNumber(String text) {
+        if (text.equals("")) {
+            return false;
+        }
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (!Character.isDigit(c)) {
+                return false;
+            }
+        }
+        return true;
+    }
     public int textToInt(String text) {
+        if (text.equals("")) {
+            return -1;
+        }
         int result = 0;
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
-            if (c < '0' || c > '9') {
+            if (!Character.isDigit(c)) {
                 return -1;
             }
             int digit = c - '0';
-            result = result * 10 + digit;
+            result = (result * 10) + digit;
         }
         return result;
     }
