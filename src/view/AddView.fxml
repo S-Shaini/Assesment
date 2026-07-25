@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="view.AddPartController"
+            prefHeight="600.0" prefWidth="320.0">
+
+    <Label text="Code:" layoutX="10.0" layoutY="10.0" />
+    <TextField fx:id="codeField" layoutX="10.0" layoutY="30.0" prefWidth="290.0" />
+    <Label text="Name:" layoutX="10.0" layoutY="65.0" />
+    <TextField fx:id="nameField" layoutX="10.0" layoutY="85.0" prefWidth="290.0" />
+    <Label text="Brand:" layoutX="10.0" layoutY="120.0" />
+    <TextField fx:id="brandField" layoutX="10.0" layoutY="140.0" prefWidth="290.0" />
+    <Label text="Price:" layoutX="10.0" layoutY="175.0" />
+    <TextField fx:id="priceField" layoutX="10.0" layoutY="195.0" prefWidth="290.0" />
+    <Label text="Quantity:" layoutX="10.0" layoutY="230.0" />
+    <TextField fx:id="quantityField" layoutX="10.0" layoutY="250.0" prefWidth="290.0" />
+    <Label text="Category:" layoutX="10.0" layoutY="285.0" />
+    <TextField fx:id="categoryField" layoutX="10.0" layoutY="305.0" prefWidth="290.0" />
+    <Label text="Date:" layoutX="10.0" layoutY="340.0" />
+    <TextField fx:id="dateField" layoutX="10.0" layoutY="360.0" prefWidth="290.0" />
+    <Label text="Image:" layoutX="10.0" layoutY="395.0" />
+    <TextField fx:id="imageField" layoutX="10.0" layoutY="415.0" prefWidth="290.0" />
+    <Button text="Save" layoutX="10.0" layoutY="460.0" onAction="#handleSave" />
+    <Label fx:id="errorLabel" text="" layoutX="10.0" layoutY="495.0" prefWidth="290.0" wrapText="true" />
+
+</AnchorPane>
