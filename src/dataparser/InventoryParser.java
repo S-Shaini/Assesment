@@ -46,6 +46,16 @@ public class InventoryParser {
         }
         return true;
     }
+
+    private boolean hasLetter(String text) {
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (Character.isLetter(c)) {
+                return true;
+            }
+        }
+        return false;
+    }
     public int textToInt(String text) {
         if (text.equals("")) {
             return -1;
@@ -91,12 +101,12 @@ public class InventoryParser {
             return null;
         }
         String name = values[1].trim();
-        if (name.equals("")) {
-            name = "Not found";
+        if (name.equals("") || !hasLetter(name)) {
+            return null;
         }
         String brand = values[2].trim();
-        if (brand.equals("")) {
-            brand = "Not found";
+        if (brand.equals("") || !hasLetter(brand)) {
+            return null;
         }
 
         String price = values[3].trim();
@@ -121,8 +131,8 @@ public class InventoryParser {
         }
 
         String category = values[5].trim();
-        if (category.equals("")) {
-            category = "Not found";
+        if (category.equals("") || !hasLetter(category)) {
+            return null;
         } else {
             category = category.toUpperCase();
         }

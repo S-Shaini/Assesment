@@ -12,11 +12,12 @@
             prefHeight="450.0" prefWidth="700.0">
 
     <Button fx:id="addButton" text="Add Part" layoutX="10.0" layoutY="10.0" onAction="#handleAddPart" />
-    <Button fx:id="deleteButton" text="Delete Selected" layoutX="100.0" layoutY="10.0" onAction="#handleDeletePart" />
-    <Button fx:id="updateButton" text="Update Selected" layoutX="230.0" layoutY="10.0" onAction="#handleUpdatePart" />
-    <Button fx:id="lowStockButton" text="Show Low Stock" layoutX="370.0" layoutY="10.0" onAction="#handleLowStock" />
-    <Button fx:id="dealerButton" text="Show 4 Random Dealers" layoutX="510.0" layoutY="10.0" onAction="#handleShowDealers" />
-
+    <Button fx:id="deleteButton" text="Delete Part" layoutX="100.0" layoutY="10.0" onAction="#handleDeletePart" />
+    <Button fx:id="updateButton" text="Update Part" layoutX="230.0" layoutY="10.0" onAction="#handleUpdatePart" />
+    <Button fx:id="lowStockButton" text="Low Stock Items" layoutX="370.0" layoutY="10.0" onAction="#handleLowStock" />
+    <Button fx:id="dealerButton" text="Random Dealers" layoutX="510.0" layoutY="10.0" onAction="#handleShowDealers" />
+    <Button fx:id="searchButton" text="Search" layoutX="620.0" layoutY="10.0" onAction="#handleSearchScreen" />
+    <Label fx:id="deleteMessageLabel" text="" layoutX="10.0" layoutY="415.0" />
     <TableView fx:id="table" layoutX="10.0" layoutY="45.0" prefWidth="680.0" prefHeight="360.0">
         <columns>
             <TableColumn fx:id="codeCol" text="Code" prefWidth="60.0" />

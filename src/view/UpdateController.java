@@ -61,7 +61,7 @@ public class UpdateController {
         SparePart updatedPart = parser.createSparePart(values);
 
         if (updatedPart == null) {
-            errorLabel.setText("Invalid data - check code, price, and quantity");
+            errorLabel.setText("Invalid data ,check again");
         } else {
             selected.setCode(updatedPart.getCode());
             selected.setItem(updatedPart.getItem());

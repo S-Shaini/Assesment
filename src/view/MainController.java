@@ -32,6 +32,8 @@ public class MainController {
     private TableColumn priceCol;
     @FXML
     private Label totalLabel;
+    @FXML
+    private Label deleteMessageLabel;
 
     private InventoryParser parser = new InventoryParser();
     private InventoryService service = new InventoryService();
@@ -71,7 +73,7 @@ public class MainController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("AddPartView.fxml"));
             Parent root = loader.load();
-            AddPartController controller = loader.getController();
+            AddController controller = loader.getController();
             controller.setup(parser, storage, tableData, this);
 
             Stage stage = new Stage();
@@ -87,7 +89,7 @@ public class MainController {
     public void handleDeletePart() {
         SparePart selected = (SparePart) table.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            System.out.println("No part selected to delete");
+            deleteMessageLabel.setText("No part selected to delete");
         } else {
             tableData.remove(selected);
             updateTotalLabel();
@@ -98,6 +100,20 @@ public class MainController {
             }
             storage.saveInventory(currentArray, "inventory.txt");
             storage.auditLog("DELETE_PART", selected.getCode(), selected.getQuantity(), "audit_log.txt");
+
+            deleteMessageLabel.setText("Deleted: " + selected.getCode());
+        }
+    }
+    @FXML
+    public void handleSearchScreen() {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("SearchView.fxml"));
+            Stage stage = new Stage();
+            stage.setTitle("Search Parts");
+            stage.setScene(new Scene(root, 600, 500));
+            stage.show();
+        } catch (Exception e) {
+            System.out.println("Error opening search screen: " + e.getMessage());
         }
     }
 
@@ -111,7 +127,7 @@ public class MainController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("UpdatePartView.fxml"));
             Parent root = loader.load();
-            UpdatePartController controller = loader.getController();
+            UpdateController controller = loader.getController();
             controller.setup(parser, storage, tableData, this, table, selected);
 
             Stage stage = new Stage();

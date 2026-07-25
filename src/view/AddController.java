@@ -25,13 +25,12 @@ public class AddController {
     private ObservableList tableData;
     private MainController mainController;
 
-    public void setup(InventoryParser parserIn, FileStorage storageIn, ObservableList tableDataIn, MainController mainControllerIn) {
-        parser = parserIn;
-        storage = storageIn;
-        tableData = tableDataIn;
-        mainController = mainControllerIn;
+    public void setup(InventoryParser parser, FileStorage storage, ObservableList tableData, MainController mainController) {
+        this.parser = parser;
+        this.storage = storage;
+        this.tableData = tableData;
+        this.mainController = mainController;
     }
-
     @FXML
     public void handleSave() {
         String[] values = new String[8];
@@ -47,12 +46,12 @@ public class AddController {
         SparePart newPart = parser.createSparePart(values);
 
         if (newPart == null) {
-            errorLabel.setText("Invalid data - check code, price, and quantity");
+            errorLabel.setText("Invalid data, check again");
         } else {
             boolean isDuplicate = false;
             for (int i = 0; i < tableData.size(); i++) {
-                SparePart existing = (SparePart) tableData.get(i);
-                if (existing.getCode().equals(newPart.getCode())) {
+                SparePart exist = (SparePart) tableData.get(i);
+                if (exist.getCode().equals(newPart.getCode())) {
                     isDuplicate = true;
                 }
             }

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="view.DealerController"
+            prefHeight="300.0" prefWidth="450.0">
+
+    <Label text="4 random dealers, sorted by location:" layoutX="10.0" layoutY="10.0" />
+
+    <TableView fx:id="dealerTable" layoutX="10.0" layoutY="35.0" prefWidth="430.0" prefHeight="250.0">
+        <columns>
+            <TableColumn fx:id="dealerCodeCol" text="Code" prefWidth="80.0" />
+            <TableColumn fx:id="companyCol" text="Company" prefWidth="150.0" />
+            <TableColumn fx:id="phoneCol" text="Phone" prefWidth="100.0" />
+            <TableColumn fx:id="locationCol" text="Location" prefWidth="100.0" />
+        </columns>
+    </TableView>
+
+</AnchorPane>
