@@ -54,7 +54,7 @@ public class DealerParser {
         try {
             File file = new File(filePath);
             if (!file.exists()) {
-                System.out.println("Warning: File not found at " + filePath);
+                System.out.println("File not found at " + filePath);
                 return new Dealer[0];
             }
             Scanner fileReader = new Scanner(file);
@@ -74,7 +74,7 @@ public class DealerParser {
             fileReader.close();
 
         } catch (IOException e) {
-            System.out.println("Error reading dealers file: " + e.getMessage());
+            System.out.println("Error in dealers file: " + e.getMessage());
         }
 
         Dealer[] result = new Dealer[count];

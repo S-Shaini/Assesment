@@ -87,7 +87,7 @@ public class MainController {
             stage.setScene(new Scene(root, 320, 600));
             stage.show();
         } catch (Exception e) {
-            System.out.println("Error opening add part screen: " + e.getMessage());
+            System.out.println("Add Part screen launch failed: " + e.getMessage());
         }
     }
 
@@ -96,13 +96,13 @@ public class MainController {
         String code = selectedCodeField.getText().trim();
 
         if (code.equals("")) {
-            deleteMessageLabel.setText("Type a part code first");
+            deleteMessageLabel.setText("Type a part code");
             return;
         }
 
         SparePart selected = findByCode(code);
         if (selected == null) {
-            deleteMessageLabel.setText("No part found with code: " + code);
+            deleteMessageLabel.setText("No part found in code: " + code);
             return;
         }
 
@@ -133,7 +133,7 @@ public class MainController {
             stage.setScene(new Scene(root, 600, 500));
             stage.show();
         } catch (Exception e) {
-            System.out.println("Error opening search screen: " + e.getMessage());
+            System.out.println("Search screen launch failed: " + e.getMessage());
         }
     }
 
@@ -142,13 +142,13 @@ public class MainController {
         String code = selectedCodeField.getText().trim();
 
         if (code.equals("")) {
-            deleteMessageLabel.setText("Type a part code first");
+            deleteMessageLabel.setText("Type a part code");
             return;
         }
 
         SparePart selected = findByCode(code);
         if (selected == null) {
-            deleteMessageLabel.setText("No part found with code: " + code);
+            deleteMessageLabel.setText("No part found in code: " + code);
             return;
         }
 
@@ -163,7 +163,7 @@ public class MainController {
             stage.setScene(new Scene(root, 320, 600));
             stage.show();
         } catch (Exception e) {
-            System.out.println("Error opening update part screen: " + e.getMessage());
+            System.out.println("Update Part screen launch failed: " + e.getMessage());
         }
     }
 
@@ -180,7 +180,7 @@ public class MainController {
             stage.setScene(new Scene(root, 450, 350));
             stage.show();
         } catch (Exception e) {
-            System.out.println("Error opening low stock screen: " + e.getMessage());
+            System.out.println("Low stock screen launch failed: " + e.getMessage());
         }
     }
 
@@ -193,7 +193,7 @@ public class MainController {
             stage.setScene(new Scene(root, 450, 300));
             stage.show();
         } catch (Exception e) {
-            System.out.println("Error opening dealer screen: " + e.getMessage());
+            System.out.println("Dealer screen launch failed: " + e.getMessage());
         }
     }
 
@@ -210,7 +210,7 @@ public class MainController {
             stage.setScene(new Scene(root, 700, 600));
             stage.show();
         } catch (Exception e) {
-            System.out.println("Error opening checkout screen: " + e.getMessage());
+            System.out.println("Checkout screen launch failed: " + e.getMessage());
         }
     }
 }

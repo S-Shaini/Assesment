@@ -26,23 +26,18 @@ public class SparePart {
         return code;
         }
         public void setCode(String code){
-
         this.code = code;
         }
         public String getItem(){
-
         return item;
         }
         public void setItem(String item){
-
         this.item = item;
         }
         public String getBrand(){
-
         return brand;
         }
         public void setBrand(String brand){
-
         this.brand = brand;
         }
         public double getPrice(){
@@ -67,17 +62,17 @@ public class SparePart {
         return date;
         }
         public void setDate(String date){
-            this.date = date;
+        this.date = date;
         }
         public String getImage(){
-            return image;
+        return image;
         }
         public void setImage(String image){
-            this.image = image;
+        this.image = image;
         }
         private int lowStockThreshold;
         public int getLowStockThreshold(){
-        return lowStockThreshold;
+            return lowStockThreshold;
         }
         public void setLowStockThreshold(int lowStockThreshold){
             this.lowStockThreshold = lowStockThreshold;

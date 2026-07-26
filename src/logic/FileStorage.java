@@ -18,7 +18,7 @@ public class FileStorage {
             myWriter.close();
 
         } catch (IOException e) {
-            System.out.println("Error saving inventory file: " + e.getMessage());
+            System.out.println("Error in saving file: " + e.getMessage());
         }
     }
     public void auditLog(String action, String itemCode, int quantity, String logFilePath) {
