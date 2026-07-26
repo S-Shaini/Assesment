@@ -51,26 +51,14 @@ public class SearchController {
 
         SparePart[] results = service.searchItems(allItems, category, minPrice, maxPrice, keyword);
 
-        String text = pad("Code", 8) + pad("Item", 26) + pad("Category", 12) + pad("Qty", 6) + "Price" + "\n";
+        String text = "Code | Item | Category | Qty | Price\n";
         for (int i = 0; i < results.length; i++) {
             SparePart p = results[i];
-            text = text + pad(p.getCode(), 8);
-            text = text + pad(p.getItem(), 26);
-            text = text + pad(p.getCategory(), 12);
-            text = text + pad("" + p.getQuantity(), 6);
-            text = text + "Rs." + p.getPrice();
-            text = text + "\n";
+            text = text + p.getCode() + " | " + p.getItem() + " | " + p.getCategory()
+                    + " | " + p.getQuantity() + " | Rs." + p.getPrice() + "\n";
         }
         resultsArea.setText(text);
 
         resultLabel.setText("Found " + results.length + " matching parts");
-    }
-
-    private String pad(String value, int width) {
-        String result = value;
-        while (result.length() < width) {
-            result = result + " ";
-        }
-        return result;
     }
 }

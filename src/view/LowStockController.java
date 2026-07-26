@@ -1,43 +1,33 @@
 package view;
 
 import javafx.fxml.FXML;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.Label;
-import javafx.scene.control.cell.PropertyValueFactory;
+import java.util.ArrayList;
 import logic.SparePart;
-import logic.InventoryParser;
 import logic.InventoryService;
 
 public class LowStockController {
 
-    @FXML private TableView lowStockTable;
-    @FXML private TableColumn lowCodeCol;
-    @FXML private TableColumn lowNameCol;
-    @FXML private TableColumn lowQuantityCol;
-    @FXML private TableColumn lowThresholdCol;
+    @FXML private TextArea lowStockArea;
     @FXML private Label countLabel;
 
-    @FXML
-    public void initialize() {
-        lowCodeCol.setCellValueFactory(new PropertyValueFactory("code"));
-        lowNameCol.setCellValueFactory(new PropertyValueFactory("item"));
-        lowQuantityCol.setCellValueFactory(new PropertyValueFactory("quantity"));
-        lowThresholdCol.setCellValueFactory(new PropertyValueFactory("lowStockThreshold"));
-
-        InventoryParser parser = new InventoryParser();
-        SparePart[] allItems = parser.loadInventory("inventory.txt");
+    public void setup(ArrayList sharedItems) {
+        SparePart[] allItems = new SparePart[sharedItems.size()];
+        for (int i = 0; i < sharedItems.size(); i++) {
+            allItems[i] = (SparePart) sharedItems.get(i);
+        }
 
         InventoryService service = new InventoryService();
         SparePart[] lowStockItems = service.getLowStockItems(allItems);
 
-        ObservableList lowStockData = FXCollections.observableArrayList();
+        String text = "Code | Item | Quantity | Threshold\n";
         for (int i = 0; i < lowStockItems.length; i++) {
-            lowStockData.add(lowStockItems[i]);
+            SparePart p = lowStockItems[i];
+            text = text + p.getCode() + " | " + p.getItem() + " | "
+                    + p.getQuantity() + " | " + p.getLowStockThreshold() + "\n";
         }
-        lowStockTable.setItems(lowStockData);
+        lowStockArea.setText(text);
 
         countLabel.setText("Low stock items: " + lowStockItems.length);
     }

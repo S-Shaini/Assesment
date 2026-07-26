@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.layout.AnchorPane?>
 
 <AnchorPane xmlns="http://javafx.com/javafx"
@@ -12,13 +11,6 @@
 
     <Label fx:id="countLabel" text="Low stock items:" layoutX="10.0" layoutY="10.0" />
 
-    <TableView fx:id="lowStockTable" layoutX="10.0" layoutY="35.0" prefWidth="430.0" prefHeight="300.0">
-        <columns>
-            <TableColumn fx:id="lowCodeCol" text="Code" prefWidth="80.0" />
-            <TableColumn fx:id="lowNameCol" text="Item" prefWidth="180.0" />
-            <TableColumn fx:id="lowQuantityCol" text="Quantity" prefWidth="80.0" />
-            <TableColumn fx:id="lowThresholdCol" text="Threshold" prefWidth="80.0" />
-        </columns>
-    </TableView>
+    <TextArea fx:id="lowStockArea" editable="false" layoutX="10.0" layoutY="35.0" prefWidth="430.0" prefHeight="300.0" style="-fx-font-family: monospace;" />
 
 </AnchorPane>

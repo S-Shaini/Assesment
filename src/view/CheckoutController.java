@@ -1,13 +1,10 @@
 package view;
 
 import javafx.fxml.FXML;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.TextArea;
+import java.util.ArrayList;
 import logic.SparePart;
 import logic.PurchaseItem;
 import logic.Sale;
@@ -17,56 +14,74 @@ import logic.FileStorage;
 
 public class CheckoutController {
 
-    @FXML private TableView availableTable;
-    @FXML private TableColumn availCodeCol;
-    @FXML private TableColumn availNameCol;
-    @FXML private TableColumn availQuantityCol;
-    @FXML private TableColumn availPriceCol;
-
+    @FXML private TextArea availableArea;
+    @FXML private TextField codeField;
     @FXML private TextField quantityField;
     @FXML private Label cartMessageLabel;
 
-    @FXML private TableView cartTable;
-    @FXML private TableColumn cartCodeCol;
-    @FXML private TableColumn cartNameCol;
-    @FXML private TableColumn cartQuantityCol;
+    @FXML private TextArea cartArea;
 
     @FXML private Label totalLabel;
     @FXML private Label checkoutMessageLabel;
 
     private InventoryParser parser = new InventoryParser();
     private SaleService saleService = new SaleService();
-    private FileStorage storage = new FileStorage();
+    private FileStorage storage;
 
-    private SparePart[] allParts;
-    private ObservableList cartData = FXCollections.observableArrayList();
+    private ArrayList sharedItems;
+    private MainController mainController;
+    private ArrayList cart = new ArrayList();
     private int saleCounter = 1;
 
-    @FXML
-    public void initialize() {
-        availCodeCol.setCellValueFactory(new PropertyValueFactory("code"));
-        availNameCol.setCellValueFactory(new PropertyValueFactory("item"));
-        availQuantityCol.setCellValueFactory(new PropertyValueFactory("quantity"));
-        availPriceCol.setCellValueFactory(new PropertyValueFactory("price"));
+    public void setup(ArrayList sharedItems, FileStorage storage, MainController mainController) {
+        this.sharedItems = sharedItems;
+        this.storage = storage;
+        this.mainController = mainController;
+        refreshAvailableDisplay();
+        refreshCartDisplay();
+    }
 
-        allParts = parser.loadInventory("inventory.txt");
-        ObservableList availData = FXCollections.observableArrayList();
-        for (int i = 0; i < allParts.length; i++) {
-            availData.add(allParts[i]);
+    private SparePart findByCode(String code) {
+        for (int i = 0; i < sharedItems.size(); i++) {
+            SparePart p = (SparePart) sharedItems.get(i);
+            if (p.getCode().equalsIgnoreCase(code)) {
+                return p;
+            }
         }
-        availableTable.setItems(availData);
+        return null;
+    }
 
-        cartCodeCol.setCellValueFactory(new PropertyValueFactory("code"));
-        cartNameCol.setCellValueFactory(new PropertyValueFactory("item"));
-        cartQuantityCol.setCellValueFactory(new PropertyValueFactory("quantity"));
-        cartTable.setItems(cartData);
+    private void refreshAvailableDisplay() {
+        String text = "Code | Item | Category | In Stock | Price\n";
+        for (int i = 0; i < sharedItems.size(); i++) {
+            SparePart p = (SparePart) sharedItems.get(i);
+            text = text + p.getCode() + " | " + p.getItem() + " | " + p.getCategory()
+                    + " | " + p.getQuantity() + " | Rs." + p.getPrice() + "\n";
+        }
+        availableArea.setText(text);
+    }
+
+    private void refreshCartDisplay() {
+        String text = "Code | Item | Quantity\n";
+        for (int i = 0; i < cart.size(); i++) {
+            PurchaseItem line = (PurchaseItem) cart.get(i);
+            text = text + line.getItem().getCode() + " | " + line.getItem().getItem()
+                    + " | " + line.getQuantity() + "\n";
+        }
+        cartArea.setText(text);
     }
 
     @FXML
     public void handleAddToCart() {
-        SparePart selected = (SparePart) availableTable.getSelectionModel().getSelectedItem();
+        String code = codeField.getText().trim();
+        if (code.equals("")) {
+            cartMessageLabel.setText("Type a part code first");
+            return;
+        }
+
+        SparePart selected = findByCode(code);
         if (selected == null) {
-            cartMessageLabel.setText("Select a part first");
+            cartMessageLabel.setText("No part found with code: " + code);
             return;
         }
 
@@ -77,39 +92,47 @@ public class CheckoutController {
             cartMessageLabel.setText("Enter a valid quantity");
             return;
         }
+
         int alreadyInCart = 0;
         PurchaseItem existingLine = null;
-        for (int i = 0; i < cartData.size(); i++) {
-            PurchaseItem line = (PurchaseItem) cartData.get(i);
+        for (int i = 0; i < cart.size(); i++) {
+            PurchaseItem line = (PurchaseItem) cart.get(i);
             if (line.getItem().getCode().equals(selected.getCode())) {
                 alreadyInCart = line.getQuantity();
                 existingLine = line;
             }
         }
 
-        if (quantity > selected.getQuantity()) {
-            cartMessageLabel.setText("Not found - only " + selected.getQuantity() + " available");
+        int totalRequested = alreadyInCart + quantity;
+        if (totalRequested > selected.getQuantity()) {
+            cartMessageLabel.setText("Not enough stock - only " + selected.getQuantity()
+                    + " available (" + alreadyInCart + " already in cart)");
             return;
         }
 
-        PurchaseItem newLine = new PurchaseItem(selected, quantity);
-        cartData.add(newLine);
+        if (existingLine != null) {
+            existingLine.setQuantity(totalRequested);
+        } else {
+            PurchaseItem newLine = new PurchaseItem(selected, quantity);
+            cart.add(newLine);
+        }
+        refreshCartDisplay();
         cartMessageLabel.setText("Added " + quantity + " x " + selected.getItem() + " to cart");
     }
 
     @FXML
     public void handleCheckout() {
-        if (cartData.size() == 0) {
+        if (cart.size() == 0) {
             checkoutMessageLabel.setText("Cart is empty");
             return;
         }
 
-        PurchaseItem[] cart = new PurchaseItem[cartData.size()];
-        for (int i = 0; i < cartData.size(); i++) {
-            cart[i] = (PurchaseItem) cartData.get(i);
+        PurchaseItem[] cartArray = new PurchaseItem[cart.size()];
+        for (int i = 0; i < cart.size(); i++) {
+            cartArray[i] = (PurchaseItem) cart.get(i);
         }
 
-        String validation = saleService.validateCart(cart);
+        String validation = saleService.validateCart(cartArray);
         if (!validation.equals("OK")) {
             checkoutMessageLabel.setText(validation);
             return;
@@ -119,18 +142,25 @@ public class CheckoutController {
         saleCounter = saleCounter + 1;
         String timestamp = java.time.LocalDateTime.now().toString();
 
-        Sale sale = saleService.checkout(cart, saleId, timestamp);
+        Sale sale = saleService.checkout(cartArray, saleId, timestamp);
 
         if (sale == null) {
-            checkoutMessageLabel.setText("Checkout failed ,please try again");
+            checkoutMessageLabel.setText("Checkout failed, please try again");
         } else {
-            storage.saveInventory(allParts, "inventory.txt");
-            storage.auditLog("CHECKOUT", saleId, cart.length, "audit_log.txt");
+            SparePart[] currentInventory = new SparePart[sharedItems.size()];
+            for (int i = 0; i < sharedItems.size(); i++) {
+                currentInventory[i] = (SparePart) sharedItems.get(i);
+            }
+            storage.saveInventory(currentInventory, "inventory.txt");
+            storage.auditLog("CHECKOUT", saleId, cartArray.length, "audit_log.txt");
 
             totalLabel.setText("Total: Rs." + sale.getTotal());
             checkoutMessageLabel.setText("Checkout successful! Sale ID: " + saleId);
 
-            cartData.clear();
+            cart.clear();
+            refreshCartDisplay();
+            refreshAvailableDisplay();
+            mainController.refreshDisplay();
         }
     }
 }
