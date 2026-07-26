@@ -13,7 +13,7 @@ public class DealerController {
     @FXML
     public void initialize() {
         DealerParser dealerParser = new DealerParser();
-        Dealer[] allDealers = dealerParser.loadDealers("dealer.txt");
+        Dealer[] allDealers = dealerParser.loadDealers("dealers_legacy.txt");
 
         DealerService dealerService = new DealerService();
         Dealer[] randomFour = dealerService.randomDealers(allDealers, 4);

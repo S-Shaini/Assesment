@@ -46,7 +46,7 @@ public class InventoryParser {
         return true;
     }
 
-    private boolean hasLetter(String text) {
+    public boolean hasLetter(String text) {
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
             if (Character.isLetter(c)) {
@@ -95,6 +95,9 @@ public class InventoryParser {
     }
 
     public SparePart createSparePart(String[] values) {
+        if (values == null || values.length < 7) {
+            return null;
+        }
         String code = values[0].trim();
         if (code.equals("")) {
             return null;
@@ -105,9 +108,8 @@ public class InventoryParser {
         }
         String brand = values[2].trim();
         if (brand.equals("") || !hasLetter(brand)) {
-            return null;
+            brand = "None";
         }
-
         String price = values[3].trim();
         price = price.replace("Rs.", "");
         price = price.replace("Rs", "");

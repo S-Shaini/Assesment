@@ -36,17 +36,30 @@ public class SearchController {
         String category = categoryField.getText();
         String keyword = keywordField.getText();
 
-        String minText = minPriceField.getText();
-        String maxText = maxPriceField.getText();
+        String minText = minPriceField.getText().trim();
+        String maxText = maxPriceField.getText().trim();
 
         double minPrice = 0;
         if (!minText.equals("")) {
             minPrice = parser.textToDouble(minText);
+            if (minPrice == -1) {
+                resultLabel.setText("Min price must be a valid number");
+                return;
+            }
         }
 
-        double maxPrice = 999999999;
+        double maxPrice = 9999999;
         if (!maxText.equals("")) {
             maxPrice = parser.textToDouble(maxText);
+            if (maxPrice == -1) {
+                resultLabel.setText("Max price must be a valid number");
+                return;
+            }
+        }
+
+        if (minPrice > maxPrice) {
+            resultLabel.setText("Min price cannot be greater than max price");
+            return;
         }
 
         SparePart[] results = service.searchItems(allItems, category, minPrice, maxPrice, keyword);

@@ -152,7 +152,10 @@ public class CheckoutController {
                 currentInventory[i] = (SparePart) sharedItems.get(i);
             }
             storage.saveInventory(currentInventory, "inventory.txt");
-            storage.auditLog("CHECKOUT", saleId, cartArray.length, "audit_log.txt");
+            for (int i = 0; i < cartArray.length; i++) {
+                PurchaseItem line = cartArray[i];
+                storage.auditLog("CHECKOUT " + saleId, line.getItem().getCode(), line.getQuantity(), "audit_log.txt");
+            }
 
             totalLabel.setText("Total: Rs." + sale.getTotal());
             checkoutMessageLabel.setText("Checkout successful! Sale ID: " + saleId);

@@ -44,6 +44,12 @@ public class AddController {
         values[6] = dateField.getText();
         values[7] = imageField.getText();
 
+        String validation = validateInput(values);
+        if (!validation.equals("OK")) {
+            errorLabel.setText(validation);
+            return;
+        }
+
         SparePart newPart = parser.createSparePart(values);
 
         if (newPart == null) {
@@ -73,5 +79,34 @@ public class AddController {
                 errorLabel.setText("Part added successfully!");
             }
         }
+    }
+    private String validateInput(String[] values) {
+        String code = values[0].trim();
+        if (code.equals("")) {
+            return "Part code is required";
+        }
+
+        String name = values[1].trim();
+        if (name.equals("") || !parser.hasLetter(name)) {
+            return "Item name is required containing letters";
+        }
+
+        String price = values[3].trim();
+        price = price.replace("Rs.", "").replace("Rs", "").trim();
+        if (price.equals("") || parser.textToDouble(price) == -1) {
+            return "Price must be a positive number";
+        }
+
+        String quantity = values[4].trim();
+        if (quantity.equals("") || parser.textToInt(quantity) == -1) {
+            return "Quantity must be a whole number";
+        }
+
+        String category = values[5].trim();
+        if (category.equals("") || !parser.hasLetter(category)) {
+            return "Category is required";
+        }
+
+        return "OK";
     }
 }

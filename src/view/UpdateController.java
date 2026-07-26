@@ -55,6 +55,20 @@ public class UpdateController {
         values[6] = dateField.getText();
         values[7] = imageField.getText();
 
+        String validation = validateInput(values);
+        if (!validation.equals("OK")) {
+            errorLabel.setText(validation);
+            return;
+        }
+        String newCode = values[0].trim();
+        for (int i = 0; i < inventory.size(); i++) {
+            SparePart other = (SparePart) inventory.get(i);
+            if (other != selected && other.getCode().equalsIgnoreCase(newCode)) {
+                errorLabel.setText("Part code already exists: " + newCode);
+                return;
+            }
+        }
+
         SparePart updatedPart = parser.createSparePart(values);
 
         if (updatedPart == null) {
@@ -81,5 +95,34 @@ public class UpdateController {
 
             errorLabel.setText("Part updated successfully!");
         }
+    }
+    private String validateInput(String[] values) {
+        String code = values[0].trim();
+        if (code.equals("")) {
+            return "Part code is required";
+        }
+
+        String name = values[1].trim();
+        if (name.equals("") || !parser.hasLetter(name)) {
+            return "Item name is required containing letters";
+        }
+
+        String price = values[3].trim();
+        price = price.replace("Rs.", "").replace("Rs", "").trim();
+        if (price.equals("") || parser.textToDouble(price) == -1) {
+            return "Price must be a positive number";
+        }
+
+        String quantity = values[4].trim();
+        if (quantity.equals("") || parser.textToInt(quantity) == -1) {
+            return "Quantity must be a whole number";
+        }
+
+        String category = values[5].trim();
+        if (category.equals("") || !parser.hasLetter(category)) {
+            return "Category is required";
+        }
+
+        return "OK";
     }
 }
