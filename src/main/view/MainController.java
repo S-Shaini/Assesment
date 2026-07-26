@@ -2,9 +2,9 @@ package view;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
+import javafx.scene.layout.GridPane;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -16,7 +16,7 @@ import logic.FileStorage;
 
 public class MainController {
 
-    @FXML private TextArea inventoryArea;
+    @FXML private GridPane inventoryGrid;
     @FXML private TextField selectedCodeField;
     @FXML private Label totalLabel;
     @FXML private Label deleteMessageLabel;
@@ -24,7 +24,6 @@ public class MainController {
     private InventoryParser parser = new InventoryParser();
     private InventoryService service = new InventoryService();
     private FileStorage storage = new FileStorage();
-
     private ArrayList inventory = new ArrayList();
 
     @FXML
@@ -39,17 +38,6 @@ public class MainController {
         refreshDisplay();
     }
 
-
-
-    private SparePart findByCode(String code) {
-        for (int i = 0; i < inventory.size(); i++) {
-            SparePart p = (SparePart) inventory.get(i);
-            if (p.getCode().equalsIgnoreCase(code)) {
-                return p;
-            }
-        }
-        return null;
-    }
     public void refreshDisplay() {
         SparePart[] currentArray = new SparePart[inventory.size()];
         for (int i = 0; i < inventory.size(); i++) {
@@ -61,19 +49,48 @@ public class MainController {
             inventory.add(sorted[i]);
         }
 
-        String text = "Code | Item | Category | Qty | Price\n";
+        String[][] table = new String[inventory.size() + 1][5];
+        table[0][0] = "Code";
+        table[0][1] = "Item";
+        table[0][2] = "Category";
+        table[0][3] = "Qty";
+        table[0][4] = "Price";
 
         double totalValue = 0;
         for (int i = 0; i < inventory.size(); i++) {
             SparePart p = (SparePart) inventory.get(i);
-            text = text + p.getCode() + " | " + p.getItem() + " | " + p.getCategory()
-                    + " | " + p.getQuantity() + " | Rs." + p.getPrice() + "\n";
+            table[i + 1][0] = p.getCode();
+            table[i + 1][1] = p.getItem();
+            table[i + 1][2] = p.getCategory();
+            table[i + 1][3] = "" + p.getQuantity();
+            table[i + 1][4] = "Rs." + p.getPrice();
             totalValue = totalValue + (p.getPrice() * p.getQuantity());
         }
-        inventoryArea.setText(text);
+
+        inventoryGrid.getChildren().clear();
+        for (int row = 0; row < table.length; row++) {
+            for (int col = 0; col < table[row].length; col++) {
+                Label cell = new Label(table[row][col]);
+                if (row == 0) {
+                    cell.setStyle("-fx-font-weight: bold;");
+                }
+                inventoryGrid.add(cell, col, row);
+            }
+        }
 
         totalLabel.setText("Total parts: " + inventory.size() + "   |   Total inventory value: Rs." + totalValue);
     }
+
+    private SparePart findByCode(String code) {
+        for (int i = 0; i < inventory.size(); i++) {
+            SparePart p = (SparePart) inventory.get(i);
+            if (p.getCode().equalsIgnoreCase(code)) {
+                return p;
+            }
+        }
+        return null;
+    }
+
     @FXML
     public void handleAddPart() {
         try {
@@ -87,7 +104,7 @@ public class MainController {
             stage.setScene(new Scene(root, 320, 600));
             stage.show();
         } catch (Exception e) {
-            System.out.println("Add Part screen launch failed: " + e.getMessage());
+            System.out.println("Add part screen launch error: " + e.getMessage());
         }
     }
 
@@ -133,7 +150,7 @@ public class MainController {
             stage.setScene(new Scene(root, 600, 500));
             stage.show();
         } catch (Exception e) {
-            System.out.println("Search screen launch failed: " + e.getMessage());
+            System.out.println("Search screen launch error: " + e.getMessage());
         }
     }
 
@@ -163,7 +180,7 @@ public class MainController {
             stage.setScene(new Scene(root, 320, 600));
             stage.show();
         } catch (Exception e) {
-            System.out.println("Update Part screen launch failed: " + e.getMessage());
+            System.out.println("Update part screen launch error: " + e.getMessage());
         }
     }
 
@@ -180,7 +197,7 @@ public class MainController {
             stage.setScene(new Scene(root, 450, 350));
             stage.show();
         } catch (Exception e) {
-            System.out.println("Low stock screen launch failed: " + e.getMessage());
+            System.out.println("Low stock screen launch error: " + e.getMessage());
         }
     }
 
@@ -193,7 +210,7 @@ public class MainController {
             stage.setScene(new Scene(root, 450, 300));
             stage.show();
         } catch (Exception e) {
-            System.out.println("Dealer screen launch failed: " + e.getMessage());
+            System.out.println("Dealer screen launch error: " + e.getMessage());
         }
     }
 
@@ -210,7 +227,7 @@ public class MainController {
             stage.setScene(new Scene(root, 700, 600));
             stage.show();
         } catch (Exception e) {
-            System.out.println("Checkout screen launch failed: " + e.getMessage());
+            System.out.println("Checkout screen launch error: " + e.getMessage());
         }
     }
 }
