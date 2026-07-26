@@ -1,30 +1,17 @@
 package view;
 
 import javafx.fxml.FXML;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.TextArea;
 import logic.Dealer;
 import logic.DealerParser;
 import logic.DealerService;
 
 public class DealerController {
 
-    @FXML private TableView dealerTable;
-    @FXML private TableColumn dealerCodeCol;
-    @FXML private TableColumn companyCol;
-    @FXML private TableColumn phoneCol;
-    @FXML private TableColumn locationCol;
+    @FXML private TextArea dealerArea;
 
     @FXML
     public void initialize() {
-        dealerCodeCol.setCellValueFactory(new PropertyValueFactory("dealerCode"));
-        companyCol.setCellValueFactory(new PropertyValueFactory("company"));
-        phoneCol.setCellValueFactory(new PropertyValueFactory("phoneNo"));
-        locationCol.setCellValueFactory(new PropertyValueFactory("location"));
-
         DealerParser dealerParser = new DealerParser();
         Dealer[] allDealers = dealerParser.loadDealers("dealer.txt");
 
@@ -32,10 +19,12 @@ public class DealerController {
         Dealer[] randomFour = dealerService.randomDealers(allDealers, 4);
         Dealer[] sortedFour = dealerService.sortDealersByLocation(randomFour);
 
-        ObservableList dealerData = FXCollections.observableArrayList();
+        String text = "Code | Company | Phone | Location\n";
         for (int i = 0; i < sortedFour.length; i++) {
-            dealerData.add(sortedFour[i]);
+            Dealer d = sortedFour[i];
+            text = text + d.getDealerCode() + " | " + d.getCompany() + " | "
+                    + d.getPhoneNo() + " | " + d.getLocation() + "\n";
         }
-        dealerTable.setItems(dealerData);
+        dealerArea.setText(text);
     }
 }
