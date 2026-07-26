@@ -11,10 +11,10 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import model.SparePart;
-import dataparser.InventoryParser;
-import service.InventoryService;
-import support.FileStorage;
+import logic.SparePart;
+import logic.InventoryParser;
+import logic.InventoryService;
+import logic.FileStorage;
 
 public class MainController {
 
@@ -162,6 +162,18 @@ public class MainController {
             stage.show();
         } catch (Exception e) {
             System.out.println("Error opening dealer screen: " + e.getMessage());
+        }
+    }
+    @FXML
+    public void handleCheckoutScreen() {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("CheckoutView.fxml"));
+            Stage stage = new Stage();
+            stage.setTitle("Checkout");
+            stage.setScene(new Scene(root, 700, 600));
+            stage.show();
+        } catch (Exception e) {
+            System.out.println("Error opening checkout screen: " + e.getMessage());
         }
     }
 }

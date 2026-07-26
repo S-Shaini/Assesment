@@ -1,5 +1,4 @@
-package support;
-import model.SparePart;
+package logic;
 import java.io.FileWriter;
 import java.io.IOException;
 

@@ -1,5 +1,4 @@
-package service;
-import model.SparePart;
+package logic;
 
 public class InventoryService {
     public SparePart[] getLowStockItems(SparePart[] allItems) {

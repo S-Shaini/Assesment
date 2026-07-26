@@ -17,6 +17,7 @@
     <Button fx:id="lowStockButton" text="Low Stock Items" layoutX="370.0" layoutY="10.0" onAction="#handleLowStock" />
     <Button fx:id="dealerButton" text="Random Dealers" layoutX="510.0" layoutY="10.0" onAction="#handleShowDealers" />
     <Button fx:id="searchButton" text="Search" layoutX="620.0" layoutY="10.0" onAction="#handleSearchScreen" />
+    <Button fx:id="checkoutButton" text="Checkout" layoutX="620.0" layoutY="50.0" onAction="#handleCheckoutScreen" />
     <Label fx:id="deleteMessageLabel" text="" layoutX="10.0" layoutY="415.0" />
     <TableView fx:id="table" layoutX="10.0" layoutY="45.0" prefWidth="680.0" prefHeight="360.0">
         <columns>

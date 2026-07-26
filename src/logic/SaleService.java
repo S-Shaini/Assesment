@@ -1,7 +1,4 @@
-package service;
-import model.SparePart;
-import model.PurchaseItem;
-import model.Sale;
+package logic;
 
 public class SaleService {
 

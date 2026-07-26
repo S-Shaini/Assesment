@@ -6,9 +6,9 @@ import javafx.collections.ObservableList;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
-import model.Dealer;
-import dataparser.DealerParser;
-import service.DealerService;
+import logic.Dealer;
+import logic.DealerParser;
+import logic.DealerService;
 
 public class DealerController {
 

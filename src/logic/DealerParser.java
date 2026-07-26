@@ -1,5 +1,4 @@
-package dataparser;
-import model.Dealer;
+package logic;
 import java.io.File;
 import java.io.IOException;
 import java.util.Scanner;
@@ -25,6 +24,9 @@ public class DealerParser {
     }
 
     public Dealer createDealers(String[] values) {
+        if (values == null || values.length < 4) {
+            return null;
+        }
         String dealerCode = values[0].trim();
         if (dealerCode.equals("")) {
             return null;
@@ -45,11 +47,16 @@ public class DealerParser {
         return dealer;
     }
     public Dealer[] loadDealers(String filePath) {
-        Dealer[] tempArray = new Dealer[50];
+        int capacity = 50;
+        Dealer[] tempArray = new Dealer[capacity];
         int count = 0;
 
         try {
             File file = new File(filePath);
+            if (!file.exists()) {
+                System.out.println("Warning: File not found at " + filePath);
+                return new Dealer[0];
+            }
             Scanner fileReader = new Scanner(file);
 
             while (fileReader.hasNextLine()) {

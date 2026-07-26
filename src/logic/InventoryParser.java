@@ -1,5 +1,4 @@
-package dataparser;
-import model.SparePart;
+package logic;
 import java.io.File;
 import java.io.IOException;
 import java.util.Scanner;

@@ -1,5 +1,4 @@
-package service;
-import model.Dealer;
+package logic;
 import java.util.Random;
 
 public class DealerService {

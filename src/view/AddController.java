@@ -4,9 +4,9 @@ import javafx.fxml.FXML;
 import javafx.collections.ObservableList;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
-import model.SparePart;
-import dataparser.InventoryParser;
-import support.FileStorage;
+import logic.SparePart;
+import logic.InventoryParser;
+import logic.FileStorage;
 
 public class AddController {
 
