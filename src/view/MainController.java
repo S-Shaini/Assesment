@@ -2,15 +2,13 @@ package view;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import java.util.ArrayList;
 import logic.SparePart;
 import logic.InventoryParser;
 import logic.InventoryService;
@@ -18,63 +16,71 @@ import logic.FileStorage;
 
 public class MainController {
 
-    @FXML
-    private TableView table;
-    @FXML
-    private TableColumn codeCol;
-    @FXML
-    private TableColumn nameCol;
-    @FXML
-    private TableColumn categoryCol;
-    @FXML
-    private TableColumn quantityCol;
-    @FXML
-    private TableColumn priceCol;
-    @FXML
-    private Label totalLabel;
-    @FXML
-    private Label deleteMessageLabel;
+    @FXML private TextArea inventoryArea;
+    @FXML private TextField selectedCodeField;
+    @FXML private Label totalLabel;
+    @FXML private Label deleteMessageLabel;
 
     private InventoryParser parser = new InventoryParser();
     private InventoryService service = new InventoryService();
     private FileStorage storage = new FileStorage();
-    private ObservableList tableData = FXCollections.observableArrayList();
+
+    private ArrayList inventory = new ArrayList();
 
     @FXML
     public void initialize() {
-        codeCol.setCellValueFactory(new PropertyValueFactory("code"));
-        nameCol.setCellValueFactory(new PropertyValueFactory("item"));
-        categoryCol.setCellValueFactory(new PropertyValueFactory("category"));
-        quantityCol.setCellValueFactory(new PropertyValueFactory("quantity"));
-        priceCol.setCellValueFactory(new PropertyValueFactory("price"));
-
         SparePart[] allItems = parser.loadInventory("inventory.txt");
-        SparePart[] sortedItems = service.sortItems(allItems);
 
-        for (int i = 0; i < sortedItems.length; i++) {
-            tableData.add(sortedItems[i]);
+        inventory.clear();
+        for (int i = 0; i < allItems.length; i++) {
+            inventory.add(allItems[i]);
         }
-        table.setItems(tableData);
 
-        updateTotalLabel();
+        refreshDisplay();
     }
 
-    public void updateTotalLabel() {
+
+
+    private SparePart findByCode(String code) {
+        for (int i = 0; i < inventory.size(); i++) {
+            SparePart p = (SparePart) inventory.get(i);
+            if (p.getCode().equalsIgnoreCase(code)) {
+                return p;
+            }
+        }
+        return null;
+    }
+    public void refreshDisplay() {
+        SparePart[] currentArray = new SparePart[inventory.size()];
+        for (int i = 0; i < inventory.size(); i++) {
+            currentArray[i] = (SparePart) inventory.get(i);
+        }
+        SparePart[] sorted = service.sortItems(currentArray);
+        inventory.clear();
+        for (int i = 0; i < sorted.length; i++) {
+            inventory.add(sorted[i]);
+        }
+
+        String text = "Code | Item | Category | Qty | Price\n";
+
         double totalValue = 0;
-        for (int i = 0; i < tableData.size(); i++) {
-            SparePart p = (SparePart) tableData.get(i);
+        for (int i = 0; i < inventory.size(); i++) {
+            SparePart p = (SparePart) inventory.get(i);
+            text = text + p.getCode() + " | " + p.getItem() + " | " + p.getCategory()
+                    + " | " + p.getQuantity() + " | Rs." + p.getPrice() + "\n";
             totalValue = totalValue + (p.getPrice() * p.getQuantity());
         }
-        totalLabel.setText("Total parts: " + tableData.size() + "   |   Total inventory value: Rs." + totalValue);
-    }
+        inventoryArea.setText(text);
 
+        totalLabel.setText("Total parts: " + inventory.size() + "   |   Total inventory value: Rs." + totalValue);
+    }
     @FXML
     public void handleAddPart() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("AddPartView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("AddView.fxml"));
             Parent root = loader.load();
             AddController controller = loader.getController();
-            controller.setup(parser, storage, tableData, this);
+            controller.setup(parser, storage, inventory, this);
 
             Stage stage = new Stage();
             stage.setTitle("Add New Part");
@@ -87,27 +93,41 @@ public class MainController {
 
     @FXML
     public void handleDeletePart() {
-        SparePart selected = (SparePart) table.getSelectionModel().getSelectedItem();
-        if (selected == null) {
-            deleteMessageLabel.setText("No part selected to delete");
-        } else {
-            tableData.remove(selected);
-            updateTotalLabel();
+        String code = selectedCodeField.getText().trim();
 
-            SparePart[] currentArray = new SparePart[tableData.size()];
-            for (int i = 0; i < tableData.size(); i++) {
-                currentArray[i] = (SparePart) tableData.get(i);
-            }
-            storage.saveInventory(currentArray, "inventory.txt");
-            storage.auditLog("DELETE_PART", selected.getCode(), selected.getQuantity(), "audit_log.txt");
-
-            deleteMessageLabel.setText("Deleted: " + selected.getCode());
+        if (code.equals("")) {
+            deleteMessageLabel.setText("Type a part code first");
+            return;
         }
+
+        SparePart selected = findByCode(code);
+        if (selected == null) {
+            deleteMessageLabel.setText("No part found with code: " + code);
+            return;
+        }
+
+        inventory.remove(selected);
+        refreshDisplay();
+
+        SparePart[] currentArray = new SparePart[inventory.size()];
+        for (int i = 0; i < inventory.size(); i++) {
+            currentArray[i] = (SparePart) inventory.get(i);
+        }
+        storage.saveInventory(currentArray, "inventory.txt");
+        storage.auditLog("DELETE_PART", selected.getCode(), selected.getQuantity(), "audit_log.txt");
+
+        deleteMessageLabel.setText("Deleted: " + selected.getCode());
+        selectedCodeField.clear();
     }
+
     @FXML
     public void handleSearchScreen() {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("SearchView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("SearchView.fxml"));
+            Parent root = loader.load();
+            SearchController controller = loader.getController();
+            controller.setup(inventory);
+
             Stage stage = new Stage();
             stage.setTitle("Search Parts");
             stage.setScene(new Scene(root, 600, 500));
@@ -119,16 +139,24 @@ public class MainController {
 
     @FXML
     public void handleUpdatePart() {
-        SparePart selected = (SparePart) table.getSelectionModel().getSelectedItem();
-        if (selected == null) {
-            System.out.println("No part selected to update");
+        String code = selectedCodeField.getText().trim();
+
+        if (code.equals("")) {
+            deleteMessageLabel.setText("Type a part code first");
             return;
         }
+
+        SparePart selected = findByCode(code);
+        if (selected == null) {
+            deleteMessageLabel.setText("No part found with code: " + code);
+            return;
+        }
+
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("UpdatePartView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("UpdateView.fxml"));
             Parent root = loader.load();
             UpdateController controller = loader.getController();
-            controller.setup(parser, storage, tableData, this, table, selected);
+            controller.setup(parser, storage, inventory, this, selected);
 
             Stage stage = new Stage();
             stage.setTitle("Update Part");
@@ -142,7 +170,11 @@ public class MainController {
     @FXML
     public void handleLowStock() {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("LowStockView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("LowStock.fxml"));
+            Parent root = loader.load();
+            LowStockController controller = loader.getController();
+            controller.setup(inventory);
+
             Stage stage = new Stage();
             stage.setTitle("Low Stock Items");
             stage.setScene(new Scene(root, 450, 350));
@@ -164,10 +196,15 @@ public class MainController {
             System.out.println("Error opening dealer screen: " + e.getMessage());
         }
     }
+
     @FXML
     public void handleCheckoutScreen() {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("CheckoutView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("CheckoutView.fxml"));
+            Parent root = loader.load();
+            CheckoutController controller = loader.getController();
+            controller.setup(inventory, storage, this);
+
             Stage stage = new Stage();
             stage.setTitle("Checkout");
             stage.setScene(new Scene(root, 700, 600));

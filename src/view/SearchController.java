@@ -1,13 +1,10 @@
 package view;
 
 import javafx.fxml.FXML;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.TextArea;
+import java.util.ArrayList;
 import logic.SparePart;
 import logic.InventoryParser;
 import logic.InventoryService;
@@ -19,29 +16,22 @@ public class SearchController {
     @FXML private TextField maxPriceField;
     @FXML private TextField keywordField;
     @FXML private Label resultLabel;
-
-    @FXML private TableView resultsTable;
-    @FXML private TableColumn codeCol;
-    @FXML private TableColumn nameCol;
-    @FXML private TableColumn categoryCol;
-    @FXML private TableColumn quantityCol;
-    @FXML private TableColumn priceCol;
+    @FXML private TextArea resultsArea;
 
     private InventoryParser parser = new InventoryParser();
     private InventoryService service = new InventoryService();
+    private ArrayList sharedItems;
 
-    @FXML
-    public void initialize() {
-        codeCol.setCellValueFactory(new PropertyValueFactory("code"));
-        nameCol.setCellValueFactory(new PropertyValueFactory("item"));
-        categoryCol.setCellValueFactory(new PropertyValueFactory("category"));
-        quantityCol.setCellValueFactory(new PropertyValueFactory("quantity"));
-        priceCol.setCellValueFactory(new PropertyValueFactory("price"));
+    public void setup(ArrayList sharedItems) {
+        this.sharedItems = sharedItems;
     }
 
     @FXML
     public void handleSearch() {
-        SparePart[] allItems = parser.loadInventory("inventory.txt");
+        SparePart[] allItems = new SparePart[sharedItems.size()];
+        for (int i = 0; i < sharedItems.size(); i++) {
+            allItems[i] = (SparePart) sharedItems.get(i);
+        }
 
         String category = categoryField.getText();
         String keyword = keywordField.getText();
@@ -61,12 +51,26 @@ public class SearchController {
 
         SparePart[] results = service.searchItems(allItems, category, minPrice, maxPrice, keyword);
 
-        ObservableList resultsData = FXCollections.observableArrayList();
+        String text = pad("Code", 8) + pad("Item", 26) + pad("Category", 12) + pad("Qty", 6) + "Price" + "\n";
         for (int i = 0; i < results.length; i++) {
-            resultsData.add(results[i]);
+            SparePart p = results[i];
+            text = text + pad(p.getCode(), 8);
+            text = text + pad(p.getItem(), 26);
+            text = text + pad(p.getCategory(), 12);
+            text = text + pad("" + p.getQuantity(), 6);
+            text = text + "Rs." + p.getPrice();
+            text = text + "\n";
         }
-        resultsTable.setItems(resultsData);
+        resultsArea.setText(text);
 
         resultLabel.setText("Found " + results.length + " matching parts");
+    }
+
+    private String pad(String value, int width) {
+        String result = value;
+        while (result.length() < width) {
+            result = result + " ";
+        }
+        return result;
     }
 }

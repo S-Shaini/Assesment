@@ -77,6 +77,15 @@ public class CheckoutController {
             cartMessageLabel.setText("Enter a valid quantity");
             return;
         }
+        int alreadyInCart = 0;
+        PurchaseItem existingLine = null;
+        for (int i = 0; i < cartData.size(); i++) {
+            PurchaseItem line = (PurchaseItem) cartData.get(i);
+            if (line.getItem().getCode().equals(selected.getCode())) {
+                alreadyInCart = line.getQuantity();
+                existingLine = line;
+            }
+        }
 
         if (quantity > selected.getQuantity()) {
             cartMessageLabel.setText("Not found - only " + selected.getQuantity() + " available");

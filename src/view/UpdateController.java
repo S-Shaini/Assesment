@@ -1,10 +1,9 @@
 package view;
 
 import javafx.fxml.FXML;
-import javafx.collections.ObservableList;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableView;
+import java.util.ArrayList;
 import logic.SparePart;
 import logic.InventoryParser;
 import logic.FileStorage;
@@ -23,17 +22,15 @@ public class UpdateController {
 
     private InventoryParser parser;
     private FileStorage storage;
-    private ObservableList tableData;
+    private ArrayList inventory;
     private MainController mainController;
-    private TableView table;
     private SparePart selected;
 
-    public void setup(InventoryParser parserIn, FileStorage storageIn, ObservableList tableDataIn, MainController mainControllerIn, TableView tableIn, SparePart selectedIn) {
+    public void setup(InventoryParser parserIn, FileStorage storageIn, ArrayList inventoryIn, MainController mainControllerIn, SparePart selectedIn) {
         parser = parserIn;
         storage = storageIn;
-        tableData = tableDataIn;
+        inventory = inventoryIn;
         mainController = mainControllerIn;
-        table = tableIn;
         selected = selectedIn;
 
         codeField.setText(selected.getCode());
@@ -73,12 +70,11 @@ public class UpdateController {
             selected.setImage(updatedPart.getImage());
             selected.setLowStockThreshold(updatedPart.getLowStockThreshold());
 
-            table.refresh();
-            mainController.updateTotalLabel();
+            mainController.refreshDisplay();
 
-            SparePart[] currentArray = new SparePart[tableData.size()];
-            for (int i = 0; i < tableData.size(); i++) {
-                currentArray[i] = (SparePart) tableData.get(i);
+            SparePart[] currentArray = new SparePart[inventory.size()];
+            for (int i = 0; i < inventory.size(); i++) {
+                currentArray[i] = (SparePart) inventory.get(i);
             }
             storage.saveInventory(currentArray, "inventory.txt");
             storage.auditLog("UPDATE_PART", updatedPart.getCode(), updatedPart.getQuantity(), "audit_log.txt");

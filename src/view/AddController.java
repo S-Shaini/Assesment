@@ -1,9 +1,9 @@
 package view;
 
 import javafx.fxml.FXML;
-import javafx.collections.ObservableList;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
+import java.util.ArrayList;
 import logic.SparePart;
 import logic.InventoryParser;
 import logic.FileStorage;
@@ -22,15 +22,16 @@ public class AddController {
 
     private InventoryParser parser;
     private FileStorage storage;
-    private ObservableList tableData;
+    private ArrayList inventory;
     private MainController mainController;
 
-    public void setup(InventoryParser parser, FileStorage storage, ObservableList tableData, MainController mainController) {
+    public void setup(InventoryParser parser, FileStorage storage, ArrayList inventory, MainController mainController) {
         this.parser = parser;
         this.storage = storage;
-        this.tableData = tableData;
+        this.inventory = inventory;
         this.mainController = mainController;
     }
+
     @FXML
     public void handleSave() {
         String[] values = new String[8];
@@ -49,9 +50,9 @@ public class AddController {
             errorLabel.setText("Invalid data, check again");
         } else {
             boolean isDuplicate = false;
-            for (int i = 0; i < tableData.size(); i++) {
-                SparePart exist = (SparePart) tableData.get(i);
-                if (exist.getCode().equals(newPart.getCode())) {
+            for (int i = 0; i < inventory.size(); i++) {
+                SparePart exist = (SparePart) inventory.get(i);
+                if (exist.getCode().equalsIgnoreCase(newPart.getCode())) {
                     isDuplicate = true;
                 }
             }
@@ -59,12 +60,12 @@ public class AddController {
             if (isDuplicate) {
                 errorLabel.setText("Part code already exists: " + newPart.getCode());
             } else {
-                tableData.add(newPart);
-                mainController.updateTotalLabel();
+                inventory.add(newPart);
+                mainController.refreshDisplay();
 
-                SparePart[] currentArray = new SparePart[tableData.size()];
-                for (int i = 0; i < tableData.size(); i++) {
-                    currentArray[i] = (SparePart) tableData.get(i);
+                SparePart[] currentArray = new SparePart[inventory.size()];
+                for (int i = 0; i < inventory.size(); i++) {
+                    currentArray[i] = (SparePart) inventory.get(i);
                 }
                 storage.saveInventory(currentArray, "inventory.txt");
                 storage.auditLog("ADD_PART", newPart.getCode(), newPart.getQuantity(), "audit_log.txt");
