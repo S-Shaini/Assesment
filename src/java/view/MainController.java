@@ -5,9 +5,12 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import java.io.File;
 import java.util.ArrayList;
 import logic.SparePart;
 import logic.InventoryParser;
@@ -49,12 +52,13 @@ public class MainController {
             inventory.add(sorted[i]);
         }
 
-        String[][] table = new String[inventory.size() + 1][5];
+        String[][] table = new String[inventory.size() + 1][6];
         table[0][0] = "Code";
         table[0][1] = "Item";
         table[0][2] = "Category";
         table[0][3] = "Qty";
         table[0][4] = "Price";
+        table[0][5] = "Image";
 
         double totalValue = 0;
         for (int i = 0; i < inventory.size(); i++) {
@@ -64,21 +68,47 @@ public class MainController {
             table[i + 1][2] = p.getCategory();
             table[i + 1][3] = "" + p.getQuantity();
             table[i + 1][4] = "Rs." + p.getPrice();
+            table[i + 1][5] = p.getImage();
             totalValue = totalValue + (p.getPrice() * p.getQuantity());
         }
 
+        // GridPane lines the columns up automatically (each column is sized
+        // to fit its widest cell), so no manual spacing/padding is needed.
         inventoryGrid.getChildren().clear();
         for (int row = 0; row < table.length; row++) {
             for (int col = 0; col < table[row].length; col++) {
-                Label cell = new Label(table[row][col]);
-                if (row == 0) {
-                    cell.setStyle("-fx-font-weight: bold;");
+                boolean isImageColumn = (col == 5 && row > 0);
+
+                if (isImageColumn) {
+                    inventoryGrid.add(buildImageCell(table[row][col]), col, row);
+                } else {
+                    Label cell = new Label(table[row][col]);
+                    if (row == 0) {
+                        cell.setStyle("-fx-font-weight: bold;");
+                    }
+                    inventoryGrid.add(cell, col, row);
                 }
-                inventoryGrid.add(cell, col, row);
             }
         }
 
         totalLabel.setText("Total parts: " + inventory.size() + "   |   Total inventory value: Rs." + totalValue);
+    }
+    private javafx.scene.Node buildImageCell(String imageName) {
+        if (imageName == null || imageName.trim().equals("")) {
+            return new Label("No image");
+        }
+
+        File imageFile = new File("images/" + imageName.trim());
+        if (!imageFile.exists()) {
+            return new Label("No image");
+        }
+
+        Image picture = new Image(imageFile.toURI().toString());
+        ImageView view = new ImageView(picture);
+        view.setFitWidth(40);
+        view.setFitHeight(40);
+        view.setPreserveRatio(true);
+        return view;
     }
 
     private SparePart findByCode(String code) {
