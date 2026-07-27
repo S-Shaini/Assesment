@@ -8,12 +8,12 @@
 
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
-      fx:controller="view.PartFormController"
+      fx:controller="view.PartController"
       spacing="8"
       prefWidth="380.0" prefHeight="720.0">
     <padding><Insets top="16" right="16" bottom="16" left="16" /></padding>
 
-    <Label text="Manage Part (Add / Update / Delete)" />
+    <Label fx:id="formTitleLabel" text="Add Part" />
 
     <Label text="Part code:" />
     <TextField fx:id="codeField" />

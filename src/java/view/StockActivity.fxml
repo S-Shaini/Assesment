@@ -18,7 +18,7 @@
 
     <HBox spacing="14">
         <Label fx:id="logCountLabel" text="0 entries" />
-        <Button text="Refresh Audit Log" onAction="#handleRefreshLog" />
+        <Button text="Refresh" onAction="#handleRefresh" />
     </HBox>
     <TextArea fx:id="logArea" editable="false" VBox.vgrow="ALWAYS" />
 </VBox>

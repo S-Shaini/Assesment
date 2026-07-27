@@ -18,17 +18,32 @@ public class StockActivityController {
     @FXML private TextArea logArea;
     @FXML private Label logCountLabel;
 
+    private ArrayList sharedInventory;
     private String logFilePath;
+    private InventoryService service = new InventoryService();
 
     public void setup(ArrayList sharedItems, String logFilePathIn) {
+        sharedInventory = sharedItems;
         logFilePath = logFilePathIn;
+        refreshAll();
+    }
 
-        SparePart[] allItems = new SparePart[sharedItems.size()];
-        for (int i = 0; i < sharedItems.size(); i++) {
-            allItems[i] = (SparePart) sharedItems.get(i);
+    @FXML
+    public void handleRefresh() {
+        refreshAll();
+    }
+
+    private void refreshAll() {
+        refreshLowStock();
+        loadLog();
+    }
+
+    private void refreshLowStock() {
+        SparePart[] allItems = new SparePart[sharedInventory.size()];
+        for (int i = 0; i < sharedInventory.size(); i++) {
+            allItems[i] = (SparePart) sharedInventory.get(i);
         }
 
-        InventoryService service = new InventoryService();
         SparePart[] lowStockItems = service.getLowStockItems(allItems);
 
         String text = "Code | Item | Quantity | Threshold\n";
@@ -39,13 +54,6 @@ public class StockActivityController {
         }
         lowStockArea.setText(text);
         lowStockCountLabel.setText("Low stock items: " + lowStockItems.length);
-
-        loadLog();
-    }
-
-    @FXML
-    public void handleRefreshLog() {
-        loadLog();
     }
 
     private void loadLog() {

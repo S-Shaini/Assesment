@@ -19,7 +19,9 @@
         <VBox>
             <HBox spacing="8" alignment="CENTER_LEFT">
                 <padding><Insets top="10" right="16" bottom="10" left="16" /></padding>
-                <Button fx:id="managePartButton" text="Manage Part" onAction="#handleManagePart" />
+                <Button fx:id="addPartButton" text="Add Part" onAction="#handleAddPart" />
+                <Button fx:id="updatePartButton" text="Update Part" onAction="#handleUpdatePart" />
+                <Button fx:id="deletePartButton" text="Delete Part" onAction="#handleDeletePart" />
                 <Button fx:id="reportsButton" text="Reports" onAction="#handleReports" />
                 <Button fx:id="dealerButton" text="Random Dealers" onAction="#handleShowDealers" />
                 <Button fx:id="searchButton" text="Search" onAction="#handleSearchScreen" />
