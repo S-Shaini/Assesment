@@ -39,6 +39,8 @@ public class CheckoutController {
         this.mainController = mainController;
         refreshAvailableDisplay();
         refreshCartDisplay();
+        availableArea.setFont(javafx.scene.text.Font.font("Consolas", 13));
+        cartArea.setFont(javafx.scene.text.Font.font("Consolas", 13));
     }
 
     private SparePart findByCode(String code) {
@@ -62,12 +64,39 @@ public class CheckoutController {
     }
 
     private void refreshCartDisplay() {
-        String text = "Code | Item | Quantity\n";
+        String text = "Code | Item | Qty | Unit Price | Subtotal | Discount\n";
+
+        boolean hasEngine = false;
+        boolean hasElectrical = false;
+
         for (int i = 0; i < cart.size(); i++) {
             PurchaseItem line = (PurchaseItem) cart.get(i);
-            text = text + line.getItem().getCode() + " | " + line.getItem().getItem()
-                    + " | " + line.getQuantity() + "\n";
+            SparePart part = line.getItem();
+            int quantity = line.getQuantity();
+            double subtotal = part.getPrice() * quantity;
+            String discountNote = "-";
+
+            if (quantity >= 3) {
+                double bulkDiscount = subtotal * 0.05;
+                subtotal = subtotal - bulkDiscount;
+                discountNote = "5% bulk";
+            }
+
+            if (part.getCategory().equals("ENGINE")) {
+                hasEngine = true;
+            }
+            if (part.getCategory().equals("ELECTRICAL")) {
+                hasElectrical = true;
+            }
+
+            text = text + part.getCode() + " | " + part.getItem() + " | " + quantity
+                    + " | Rs." + part.getPrice() + " | Rs." + subtotal + " | " + discountNote + "\n";
         }
+
+        if (hasEngine && hasElectrical) {
+            text = text + "\nEngine + Electrical combo discount: extra 10% off total at checkout\n";
+        }
+
         cartArea.setText(text);
     }
 

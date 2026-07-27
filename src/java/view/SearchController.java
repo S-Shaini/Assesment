@@ -52,7 +52,7 @@ public class SearchController {
         if (!maxText.equals("")) {
             maxPrice = parser.textToDouble(maxText);
             if (maxPrice == -1) {
-                resultLabel.setText("Max price must be a valid number");
+                resultLabel.setText("Max price must be valid number");
                 return;
             }
         }

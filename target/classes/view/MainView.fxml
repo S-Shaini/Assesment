@@ -31,7 +31,7 @@
                 <padding><Insets top="0" right="16" bottom="10" left="16" /></padding>
                 <Label text="Malabe Spares Depot — Inventory" />
                 <Label text="   Part code:" />
-                <TextField fx:id="selectedCodeField" prefWidth="140.0" promptText="e.g. P001" />
+                <TextField fx:id="selectedCodeField" prefWidth="140.0" />
             </HBox>
         </VBox>
     </top>

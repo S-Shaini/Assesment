@@ -117,22 +117,6 @@ public class MainController {
         view.setPreserveRatio(true);
         return view;
     }
-
-    @FXML
-    public void handleAddPart() {
-        openPartScreen("", "ADD", "Add Part");
-    }
-
-    @FXML
-    public void handleUpdatePart() {
-        String code = selectedCodeField.getText();
-        if (code == null || code.trim().equals("")) {
-            showAlert("Enter a part code in the 'Part code' field before clicking Update Part.");
-            return;
-        }
-        openPartScreen(code, "UPDATE", "Update Part");
-    }
-
     @FXML
     public void handleDeletePart() {
         String code = selectedCodeField.getText();
@@ -175,22 +159,58 @@ public class MainController {
             showAlert("Part " + toRemove.getCode() + " deleted.");
         }
     }
-
-    private void openPartScreen(String code, String mode, String title) {
+    @FXML
+    public void handleAddPart() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("PartView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("AddView.fxml"));
             Parent root = loader.load();
-            PartController controller = loader.getController();
-            controller.setup(parser, storage, inventory, this, code, mode);
+            AddController controller = loader.getController();
+            controller.setup(parser, storage, inventory, this);
 
             Stage stage = new Stage();
-            stage.setTitle(title);
-            stage.setScene(new Scene(root, 450, 340));
+            stage.setTitle("Add Part");
+            stage.setScene(new Scene(root, 380, 700));
             stage.show();
         } catch (Exception e) {
-            System.out.println("Part screen launch error: " + e.getMessage());
+            System.out.println("Add part screen launch error: " + e.getMessage());
         }
     }
+
+    @FXML
+    public void handleUpdatePart() {
+        String code = selectedCodeField.getText();
+        if (code == null || code.trim().equals("")) {
+            showAlert("Enter a part code in the 'Part code' field before clicking Update Part.");
+            return;
+        }
+
+        SparePart selected = null;
+        for (int i = 0; i < inventory.size(); i++) {
+            SparePart p = (SparePart) inventory.get(i);
+            if (p.getCode().equalsIgnoreCase(code.trim())) {
+                selected = p;
+            }
+        }
+        if (selected == null) {
+            showAlert("No part found with code '" + code.trim() + "'.");
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("UpdateView.fxml"));
+            Parent root = loader.load();
+            UpdateController controller = loader.getController();
+            controller.setup(parser, storage, inventory, this, selected);
+
+            Stage stage = new Stage();
+            stage.setTitle("Update Part");
+            stage.setScene(new Scene(root, 380, 700));
+            stage.show();
+        } catch (Exception e) {
+            System.out.println("Update part screen launch error: " + e.getMessage());
+        }
+    }
+
 
     private void showAlert(String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION, message, ButtonType.OK);
@@ -236,7 +256,7 @@ public class MainController {
             Parent root = FXMLLoader.load(getClass().getResource("DealerView.fxml"));
             Stage stage = new Stage();
             stage.setTitle("Selected Dealers");
-            stage.setScene(new Scene(root, 450, 300));
+            stage.setScene(new Scene(root, 650, 420));
             stage.show();
         } catch (Exception e) {
             System.out.println("Dealer screen launch error: " + e.getMessage());
