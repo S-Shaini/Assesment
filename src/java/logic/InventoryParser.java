@@ -55,6 +55,18 @@ public class InventoryParser {
         }
         return false;
     }
+    public boolean isDateLike(String text) {
+        if (text.equals("")) {
+            return false;
+        }
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (!Character.isDigit(c) && c != '/' && c != '-') {
+                return false;
+            }
+        }
+        return true;
+    }
     public int textToInt(String text) {
         if (text.equals("")) {
             return -1;
