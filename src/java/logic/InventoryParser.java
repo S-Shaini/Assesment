@@ -108,7 +108,7 @@ public class InventoryParser {
         }
         String brand = values[2].trim();
         if (brand.equals("") || !hasLetter(brand)) {
-            brand = "None";
+            brand = "Unknown";
         }
         String price = values[3].trim();
         price = price.replace("Rs.", "");

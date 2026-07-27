@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="view.CheckoutController"
+            prefHeight="600.0" prefWidth="700.0">
+
+    <Label text="Available Parts:" layoutX="10.0" layoutY="10.0" />
+    <TextArea fx:id="availableArea" editable="false" layoutX="10.0" layoutY="30.0" prefWidth="680.0" prefHeight="200.0" style="-fx-font-family: monospace;" />
+
+    <Label text="Part code:" layoutX="10.0" layoutY="240.0" />
+    <TextField fx:id="codeField" layoutX="80.0" layoutY="236.0" prefWidth="80.0" />
+    <Label text="Quantity:" layoutX="170.0" layoutY="240.0" />
+    <TextField fx:id="quantityField" layoutX="235.0" layoutY="236.0" prefWidth="60.0" />
+    <Button text="Add to Cart" layoutX="305.0" layoutY="236.0" onAction="#handleAddToCart" />
+    <Label fx:id="cartMessageLabel" text="" layoutX="10.0" layoutY="262.0" prefWidth="660.0" wrapText="true" />
+
+    <Label text="Cart:" layoutX="10.0" layoutY="295.0" />
+    <TextArea fx:id="cartArea" editable="false" layoutX="10.0" layoutY="315.0" prefWidth="680.0" prefHeight="150.0" style="-fx-font-family: monospace;" />
+
+    <Button text="Checkout" layoutX="10.0" layoutY="485.0" onAction="#handleCheckout" />
+    <Label fx:id="totalLabel" text="" layoutX="120.0" layoutY="489.0" />
+    <Label fx:id="checkoutMessageLabel" text="" layoutX="10.0" layoutY="515.0" prefWidth="660.0" wrapText="true" />
+
+</AnchorPane>

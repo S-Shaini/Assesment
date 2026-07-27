@@ -32,13 +32,12 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-
     <build>
-        <sourceDirectory>src</sourceDirectory>
-        <testSourceDirectory>test</testSourceDirectory>
+        <sourceDirectory>src/java</sourceDirectory>
+        <testSourceDirectory>src/test</testSourceDirectory>
         <resources>
             <resource>
-                <directory>src</directory>
+                <directory>src/java</directory>
                 <excludes>
                     <exclude>**/*.java</exclude>
                 </excludes>
