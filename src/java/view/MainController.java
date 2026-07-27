@@ -52,13 +52,14 @@ public class MainController {
             inventory.add(sorted[i]);
         }
 
-        String[][] table = new String[inventory.size() + 1][6];
+        String[][] table = new String[inventory.size() + 1][7];
         table[0][0] = "Code";
         table[0][1] = "Item";
         table[0][2] = "Category";
         table[0][3] = "Qty";
         table[0][4] = "Price";
-        table[0][5] = "Image";
+        table[0][5] = "Date";
+        table[0][6] = "Image";
 
         double totalValue = 0;
         for (int i = 0; i < inventory.size(); i++) {
@@ -68,16 +69,15 @@ public class MainController {
             table[i + 1][2] = p.getCategory();
             table[i + 1][3] = "" + p.getQuantity();
             table[i + 1][4] = "Rs." + p.getPrice();
-            table[i + 1][5] = p.getImage();
+            table[i + 1][5] = p.getDate();
+            table[i + 1][6] = p.getImage();
             totalValue = totalValue + (p.getPrice() * p.getQuantity());
         }
 
-        // GridPane lines the columns up automatically (each column is sized
-        // to fit its widest cell), so no manual spacing/padding is needed.
         inventoryGrid.getChildren().clear();
         for (int row = 0; row < table.length; row++) {
             for (int col = 0; col < table[row].length; col++) {
-                boolean isImageColumn = (col == 5 && row > 0);
+                boolean isImageColumn = (col == 6 && row > 0);
 
                 if (isImageColumn) {
                     inventoryGrid.add(buildImageCell(table[row][col]), col, row);
@@ -104,9 +104,13 @@ public class MainController {
         }
 
         Image picture = new Image(imageFile.toURI().toString());
+        if (picture.isError()) {
+            return new Label("No image");
+        }
+
         ImageView view = new ImageView(picture);
-        view.setFitWidth(40);
-        view.setFitHeight(40);
+        view.setFitWidth(80);
+        view.setFitHeight(80);
         view.setPreserveRatio(true);
         return view;
     }
