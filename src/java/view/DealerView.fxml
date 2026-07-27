@@ -1,16 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextArea?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
+<BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="view.DealerController"
-            prefHeight="300.0" prefWidth="450.0">
-
-    <Label text="4 random dealers, sorted by location:" layoutX="10.0" layoutY="10.0" />
-
-    <TextArea fx:id="dealerArea" editable="false" layoutX="10.0" layoutY="35.0" prefWidth="430.0" prefHeight="250.0" style="-fx-font-family: monospace;" />
-
-</AnchorPane>
+            prefHeight="420.0" prefWidth="640.0">
+    <top>
+        <Label text="4 Random Dealers, Sorted by Location">
+            <BorderPane.margin><Insets top="12" right="12" bottom="6" left="12" /></BorderPane.margin>
+        </Label>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <content>
+                <GridPane fx:id="dealerGrid" hgap="10" vgap="6">
+                    <padding><Insets top="12" right="12" bottom="12" left="12" /></padding>
+                </GridPane>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>
