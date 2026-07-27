@@ -78,7 +78,7 @@ public class InventoryParser {
         if (words.length == 3) {
             int monthFromFirstWord = monthNumberFromName(words[0]);
             if (monthFromFirstWord != -1) {
-                return padTwo(words[1]) + "/" + padTwo("" + monthFromFirstWord) + "/" + words[2];
+                return formatTwoDigits(words[1]) + "/" + formatTwoDigits("" + monthFromFirstWord) + "/" + words[2];
             }
         }
 
@@ -92,15 +92,15 @@ public class InventoryParser {
         }
 
         if (parts[0].length() == 4) {
-            return padTwo(parts[2]) + "/" + padTwo(parts[1]) + "/" + parts[0];
+            return formatTwoDigits(parts[2]) + "/" + formatTwoDigits(parts[1]) + "/" + parts[0];
         }
 
         int monthFromMiddle = monthNumberFromName(parts[1]);
         if (monthFromMiddle != -1) {
-            return padTwo(parts[0]) + "/" + padTwo("" + monthFromMiddle) + "/" + parts[2];
+            return formatTwoDigits(parts[0]) + "/" + formatTwoDigits("" + monthFromMiddle) + "/" + parts[2];
         }
 
-        return padTwo(parts[0]) + "/" + padTwo(parts[1]) + "/" + parts[2];
+        return formatTwoDigits(parts[0]) + "/" + formatTwoDigits(parts[1]) + "/" + parts[2];
     }
 
     private int monthNumberFromName(String text) {
@@ -114,7 +114,7 @@ public class InventoryParser {
         return -1;
     }
 
-    private String padTwo(String number) {
+    private String formatTwoDigits(String number) {
         String trimmed = number.trim();
         if (trimmed.length() == 1) {
             return "0" + trimmed;

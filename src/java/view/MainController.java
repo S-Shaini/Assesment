@@ -52,14 +52,15 @@ public class MainController {
             inventory.add(sorted[i]);
         }
 
-        String[][] table = new String[inventory.size() + 1][7];
+        String[][] table = new String[inventory.size() + 1][8];
         table[0][0] = "Code";
         table[0][1] = "Item";
         table[0][2] = "Category";
         table[0][3] = "Qty";
-        table[0][4] = "Price";
-        table[0][5] = "Date";
-        table[0][6] = "Image";
+        table[0][4] = "Threshold";
+        table[0][5] = "Price";
+        table[0][6] = "Date";
+        table[0][7] = "Image";
 
         double totalValue = 0;
         for (int i = 0; i < inventory.size(); i++) {
@@ -68,9 +69,10 @@ public class MainController {
             table[i + 1][1] = p.getItem();
             table[i + 1][2] = p.getCategory();
             table[i + 1][3] = "" + p.getQuantity();
-            table[i + 1][4] = "Rs." + p.getPrice();
-            table[i + 1][5] = p.getDate();
-            table[i + 1][6] = p.getImage();
+            table[i + 1][4] = "" + p.getLowStockThreshold();
+            table[i + 1][5] = "Rs." + p.getPrice();
+            table[i + 1][6] = p.getDate();
+            table[i + 1][7] = p.getImage();
             totalValue = totalValue + (p.getPrice() * p.getQuantity());
         }
 
