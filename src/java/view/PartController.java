@@ -8,7 +8,7 @@ import logic.SparePart;
 import logic.InventoryParser;
 import logic.FileStorage;
 
-public class PartFormController {
+public class PartController {
 
     @FXML private TextField codeField;
     @FXML private TextField nameField;
@@ -25,7 +25,7 @@ public class PartFormController {
     private FileStorage storage;
     private ArrayList inventory;
     private MainController mainController;
-    private SparePart selected; // null = adding new, not null = editing/deleting existing
+    private SparePart selected;
 
     public void setup(InventoryParser parserIn, FileStorage storageIn, ArrayList inventoryIn, MainController mainControllerIn, String startCode) {
         parser = parserIn;
