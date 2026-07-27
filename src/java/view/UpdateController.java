@@ -10,15 +10,24 @@ import logic.FileStorage;
 
 public class UpdateController {
 
-    @FXML private TextField codeField;
-    @FXML private TextField nameField;
-    @FXML private TextField brandField;
-    @FXML private TextField priceField;
-    @FXML private TextField quantityField;
-    @FXML private TextField categoryField;
-    @FXML private TextField dateField;
-    @FXML private TextField imageField;
-    @FXML private Label errorLabel;
+    @FXML
+    private TextField codeField;
+    @FXML
+    private TextField nameField;
+    @FXML
+    private TextField brandField;
+    @FXML
+    private TextField priceField;
+    @FXML
+    private TextField quantityField;
+    @FXML
+    private TextField categoryField;
+    @FXML
+    private TextField dateField;
+    @FXML
+    private TextField imageField;
+    @FXML
+    private Label errorLabel;
 
     private InventoryParser parser;
     private FileStorage storage;
@@ -96,6 +105,7 @@ public class UpdateController {
             errorLabel.setText("Part updated successfully!");
         }
     }
+
     private String validateInput(String[] values) {
         String code = values[0].trim();
         if (code.equals("")) {
@@ -121,6 +131,11 @@ public class UpdateController {
         String category = values[5].trim();
         if (category.equals("") || !parser.hasLetter(category)) {
             return "Category is required";
+        }
+
+        String date = values[6].trim();
+        if (!parser.isDateLike(date)) {
+            return "Date is required and must only contain numbers with / or - (e.g. 10/10/2023)";
         }
 
         return "OK";
