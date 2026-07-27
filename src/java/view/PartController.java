@@ -20,37 +20,47 @@ public class PartController {
     @FXML private TextField imageField;
     @FXML private TextField thresholdField;
     @FXML private Label errorLabel;
+    @FXML private Label formTitleLabel;
 
     private InventoryParser parser;
     private FileStorage storage;
     private ArrayList inventory;
     private MainController mainController;
     private SparePart selected;
+    private String mode = "ADD";
 
-    public void setup(InventoryParser parserIn, FileStorage storageIn, ArrayList inventoryIn, MainController mainControllerIn, String startCode) {
+    public void setup(InventoryParser parserIn, FileStorage storageIn, ArrayList inventoryIn, MainController mainControllerIn, String startCode, String modeIn) {
         parser = parserIn;
         storage = storageIn;
         inventory = inventoryIn;
         mainController = mainControllerIn;
+        mode = modeIn;
 
-        selected = findByCode(startCode);
-
-        if (selected != null) {
-            codeField.setText(selected.getCode());
-            nameField.setText(selected.getItem());
-            brandField.setText(selected.getBrand());
-            priceField.setText(String.valueOf(selected.getPrice()));
-            quantityField.setText(String.valueOf(selected.getQuantity()));
-            categoryField.setText(selected.getCategory());
-            dateField.setText(selected.getDate());
-            imageField.setText(selected.getImage());
-            thresholdField.setText(String.valueOf(selected.getLowStockThreshold()));
-            errorLabel.setText("Existing part loaded. Edit and press Save, or press Delete.");
-        } else if (startCode != null && !startCode.trim().equals("")) {
-            codeField.setText(startCode.trim());
-            errorLabel.setText("No existing part with this code — fill in details and press Save to add it.");
+        if (mode.equals("UPDATE")) {
+            selected = findByCode(startCode);
+            if (selected != null) {
+                codeField.setText(selected.getCode());
+                nameField.setText(selected.getItem());
+                brandField.setText(selected.getBrand());
+                priceField.setText(String.valueOf(selected.getPrice()));
+                quantityField.setText(String.valueOf(selected.getQuantity()));
+                categoryField.setText(selected.getCategory());
+                dateField.setText(selected.getDate());
+                imageField.setText(selected.getImage());
+                thresholdField.setText(String.valueOf(selected.getLowStockThreshold()));
+                formTitleLabel.setText("Update Part: " + selected.getCode());
+                errorLabel.setText("Editing existing part. Change fields and click Save.");
+            } else {
+                formTitleLabel.setText("Update Part");
+                errorLabel.setText("No part found with code '" + startCode + "'. Close this window, enter a valid code in the main screen, and click Update Part again.");
+            }
         } else {
-            errorLabel.setText("Enter details and press Save to add a new part.");
+            selected = null;
+            formTitleLabel.setText("Add Part");
+            if (startCode != null && !startCode.trim().equals("")) {
+                codeField.setText(startCode.trim());
+            }
+            errorLabel.setText("Enter details for the new part and click Save.");
         }
     }
 
@@ -89,31 +99,12 @@ public class PartController {
 
         String newCode = values[0].trim();
 
-        if (selected == null) {
-            boolean isDuplicate = false;
-            for (int i = 0; i < inventory.size(); i++) {
-                SparePart exist = (SparePart) inventory.get(i);
-                if (exist.getCode().equalsIgnoreCase(newCode)) {
-                    isDuplicate = true;
-                }
-            }
-            if (isDuplicate) {
-                errorLabel.setText("Part code already exists: " + newCode);
+        if (mode.equals("UPDATE")) {
+            if (selected == null) {
+                errorLabel.setText("No existing part loaded. Update requires a valid existing part code.");
                 return;
             }
 
-            SparePart newPart = parser.createSparePart(values);
-            if (newPart == null) {
-                errorLabel.setText("Invalid data, check again");
-                return;
-            }
-
-            inventory.add(newPart);
-            saveAndLog("ADD_PART", newPart.getCode(), newPart.getQuantity());
-            errorLabel.setText("Part added successfully! Low-stock threshold: " + newPart.getLowStockThreshold());
-            selected = newPart;
-
-        } else {
             for (int i = 0; i < inventory.size(); i++) {
                 SparePart other = (SparePart) inventory.get(i);
                 if (other != selected && other.getCode().equalsIgnoreCase(newCode)) {
@@ -139,14 +130,41 @@ public class PartController {
             selected.setLowStockThreshold(updatedPart.getLowStockThreshold());
 
             saveAndLog("UPDATE_PART", updatedPart.getCode(), updatedPart.getQuantity());
+            formTitleLabel.setText("Update Part: " + selected.getCode());
             errorLabel.setText("Part updated successfully! Low-stock threshold: " + updatedPart.getLowStockThreshold());
+
+        } else {
+            boolean isDuplicate = false;
+            for (int i = 0; i < inventory.size(); i++) {
+                SparePart exist = (SparePart) inventory.get(i);
+                if (exist.getCode().equalsIgnoreCase(newCode)) {
+                    isDuplicate = true;
+                }
+            }
+            if (isDuplicate) {
+                errorLabel.setText("Part code already exists: " + newCode + ". Use Update Part instead.");
+                return;
+            }
+
+            SparePart newPart = parser.createSparePart(values);
+            if (newPart == null) {
+                errorLabel.setText("Invalid data, check again");
+                return;
+            }
+
+            inventory.add(newPart);
+            saveAndLog("ADD_PART", newPart.getCode(), newPart.getQuantity());
+            errorLabel.setText("Part added successfully! Low-stock threshold: " + newPart.getLowStockThreshold());
+            selected = newPart;
+            mode = "UPDATE";
+            formTitleLabel.setText("Update Part: " + selected.getCode());
         }
     }
 
     @FXML
     public void handleDelete() {
         if (selected == null) {
-            errorLabel.setText("No existing part loaded to delete — type its code on the main screen first.");
+            errorLabel.setText("No existing part loaded to delete.");
             return;
         }
 
@@ -201,11 +219,11 @@ public class PartController {
         }
         String date = values[6].trim();
         if (!parser.isDateLike(date)) {
-            return "Date is required and must only contain numbers with / or - (e.g. 10/10/2023)";
+            return "Date is required and must contain numbers (e.g. 10/10/2023)";
         }
         String threshold = values[8].trim();
         if (!threshold.equals("") && parser.textToInt(threshold) == -1) {
-            return "Threshold must be a whole number, or left blank to use the category default";
+            return "Threshold must be a whole number";
         }
         return "OK";
     }

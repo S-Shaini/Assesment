@@ -15,6 +15,8 @@ import java.util.ArrayList;
 import logic.SparePart;
 import logic.InventoryParser;
 import logic.InventoryService;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import logic.FileStorage;
 
 public class MainController {
@@ -22,7 +24,6 @@ public class MainController {
     @FXML private GridPane inventoryGrid;
     @FXML private TextField selectedCodeField;
     @FXML private Label totalLabel;
-    @FXML private Label deleteMessageLabel;
 
     private InventoryParser parser = new InventoryParser();
     private InventoryService service = new InventoryService();
@@ -79,7 +80,7 @@ public class MainController {
         inventoryGrid.getChildren().clear();
         for (int row = 0; row < table.length; row++) {
             for (int col = 0; col < table[row].length; col++) {
-                boolean isImageColumn = (col == 6 && row > 0);
+                boolean isImageColumn = (col == 7 && row > 0);
 
                 if (isImageColumn) {
                     inventoryGrid.add(buildImageCell(table[row][col]), col, row);
@@ -117,60 +118,100 @@ public class MainController {
         return view;
     }
 
-    private SparePart findByCode(String code) {
-        for (int i = 0; i < inventory.size(); i++) {
-            SparePart p = (SparePart) inventory.get(i);
-            if (p.getCode().equalsIgnoreCase(code)) {
-                return p;
-            }
-        }
-        return null;
+    @FXML
+    public void handleAddPart() {
+        openPartScreen("", "ADD", "Add Part");
     }
 
     @FXML
-    public void handleAddPart() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("AddView.fxml"));
-            Parent root = loader.load();
-            AddController controller = loader.getController();
-            controller.setup(parser, storage, inventory, this);
-
-            Stage stage = new Stage();
-            stage.setTitle("Add New Part");
-            stage.setScene(new Scene(root, 320, 600));
-            stage.show();
-        } catch (Exception e) {
-            System.out.println("Add part screen launch error: " + e.getMessage());
+    public void handleUpdatePart() {
+        String code = selectedCodeField.getText();
+        if (code == null || code.trim().equals("")) {
+            showAlert("Enter a part code in the 'Part code' field before clicking Update Part.");
+            return;
         }
+        openPartScreen(code, "UPDATE", "Update Part");
     }
 
     @FXML
     public void handleDeletePart() {
-        String code = selectedCodeField.getText().trim();
-
-        if (code.equals("")) {
-            deleteMessageLabel.setText("Type a part code");
+        String code = selectedCodeField.getText();
+        if (code == null || code.trim().equals("")) {
+            showAlert("Enter a part code in the 'Part code' field before clicking Delete Part.");
             return;
         }
 
-        SparePart selected = findByCode(code);
-        if (selected == null) {
-            deleteMessageLabel.setText("No part found in code: " + code);
-            return;
-        }
-
-        inventory.remove(selected);
-        refreshDisplay();
-
-        SparePart[] currentArray = new SparePart[inventory.size()];
+        SparePart target = null;
         for (int i = 0; i < inventory.size(); i++) {
-            currentArray[i] = (SparePart) inventory.get(i);
+            SparePart p = (SparePart) inventory.get(i);
+            if (p.getCode().equalsIgnoreCase(code.trim())) {
+                target = p;
+            }
         }
-        storage.saveInventory(currentArray, "inventory.txt");
-        storage.auditLog("DELETE_PART", selected.getCode(), selected.getQuantity(), "audit_log.txt");
+        if (target == null) {
+            showAlert("No part found with code '" + code.trim() + "'.");
+            return;
+        }
 
-        deleteMessageLabel.setText("Deleted: " + selected.getCode());
-        selectedCodeField.clear();
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
+                "Delete part " + target.getCode() + " (" + target.getItem() + ")?",
+                ButtonType.YES, ButtonType.NO);
+        confirm.setTitle("Confirm Delete");
+        confirm.showAndWait();
+
+        if (confirm.getResult() == ButtonType.YES) {
+            SparePart toRemove = target;
+            inventory.remove(toRemove);
+
+            SparePart[] currentArray = new SparePart[inventory.size()];
+            for (int i = 0; i < inventory.size(); i++) {
+                currentArray[i] = (SparePart) inventory.get(i);
+            }
+            storage.saveInventory(currentArray, "inventory.txt");
+            storage.auditLog("DELETE_PART", toRemove.getCode(), toRemove.getQuantity(), "audit_log.txt");
+
+            refreshDisplay();
+            selectedCodeField.clear();
+            showAlert("Part " + toRemove.getCode() + " deleted.");
+        }
+    }
+
+    private void openPartScreen(String code, String mode, String title) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("PartView.fxml"));
+            Parent root = loader.load();
+            PartController controller = loader.getController();
+            controller.setup(parser, storage, inventory, this, code, mode);
+
+            Stage stage = new Stage();
+            stage.setTitle(title);
+            stage.setScene(new Scene(root, 450, 340));
+            stage.show();
+        } catch (Exception e) {
+            System.out.println("Part screen launch error: " + e.getMessage());
+        }
+    }
+
+    private void showAlert(String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION, message, ButtonType.OK);
+        alert.setTitle("Malabe Spares Depot");
+        alert.showAndWait();
+    }
+    @FXML
+    public void handleReports() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("StockActivity.fxml"));
+            Parent root = loader.load();
+            StockActivityController controller = loader.getController();
+            controller.setup(inventory, "audit_log.txt");
+
+            Stage stage = new Stage();
+            stage.setTitle("StockActivity");
+            stage.setScene(new Scene(root, 720, 620));
+            stage.show();
+        } catch (Exception e) {
+            System.out.println("StockActivity screen launch error: " + e.getMessage());
+        }
     }
 
     @FXML
@@ -189,54 +230,6 @@ public class MainController {
             System.out.println("Search screen launch error: " + e.getMessage());
         }
     }
-
-    @FXML
-    public void handleUpdatePart() {
-        String code = selectedCodeField.getText().trim();
-
-        if (code.equals("")) {
-            deleteMessageLabel.setText("Type a part code");
-            return;
-        }
-
-        SparePart selected = findByCode(code);
-        if (selected == null) {
-            deleteMessageLabel.setText("No part found in code: " + code);
-            return;
-        }
-
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("UpdateView.fxml"));
-            Parent root = loader.load();
-            UpdateController controller = loader.getController();
-            controller.setup(parser, storage, inventory, this, selected);
-
-            Stage stage = new Stage();
-            stage.setTitle("Update Part");
-            stage.setScene(new Scene(root, 320, 600));
-            stage.show();
-        } catch (Exception e) {
-            System.out.println("Update part screen launch error: " + e.getMessage());
-        }
-    }
-
-    @FXML
-    public void handleLowStock() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("LowStock.fxml"));
-            Parent root = loader.load();
-            LowStockController controller = loader.getController();
-            controller.setup(inventory);
-
-            Stage stage = new Stage();
-            stage.setTitle("Low Stock Items");
-            stage.setScene(new Scene(root, 450, 350));
-            stage.show();
-        } catch (Exception e) {
-            System.out.println("Low stock screen launch error: " + e.getMessage());
-        }
-    }
-
     @FXML
     public void handleShowDealers() {
         try {
