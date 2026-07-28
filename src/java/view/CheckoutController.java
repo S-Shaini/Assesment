@@ -39,8 +39,6 @@ public class CheckoutController {
         this.mainController = mainController;
         refreshAvailableDisplay();
         refreshCartDisplay();
-        availableArea.setFont(javafx.scene.text.Font.font("Consolas", 13));
-        cartArea.setFont(javafx.scene.text.Font.font("Consolas", 13));
     }
 
     private SparePart findByCode(String code) {

@@ -143,12 +143,12 @@ public class UpdateController {
 
         String date = values[6].trim();
         if (!parser.isDateLike(date)) {
-            return "Date is required and must only contain numbers with / or - (e.g. 10/10/2023)";
+            return "Date is required (e.g. 10/10/2023)";
         }
 
         String threshold = values[8].trim();
         if (!threshold.equals("") && parser.textToInt(threshold) == -1) {
-            return "Threshold must be a whole number, or left blank to use the category default";
+            return "Threshold must be a whole number";
         }
 
         return "OK";

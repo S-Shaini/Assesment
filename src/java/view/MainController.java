@@ -121,7 +121,7 @@ public class MainController {
     public void handleDeletePart() {
         String code = selectedCodeField.getText();
         if (code == null || code.trim().equals("")) {
-            showAlert("Enter a part code in the 'Part code' field before clicking Delete Part.");
+            showAlert("Enter 'Part code' field before Delete.");
             return;
         }
 
@@ -180,7 +180,7 @@ public class MainController {
     public void handleUpdatePart() {
         String code = selectedCodeField.getText();
         if (code == null || code.trim().equals("")) {
-            showAlert("Enter a part code in the 'Part code' field before clicking Update Part.");
+            showAlert("Enter 'Part code' field before Update.");
             return;
         }
 
