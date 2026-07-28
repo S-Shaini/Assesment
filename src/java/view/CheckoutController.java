@@ -3,7 +3,6 @@ package view;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
 import java.util.ArrayList;
 import logic.SparePart;
 import logic.PurchaseItem;
@@ -11,15 +10,16 @@ import logic.Sale;
 import logic.InventoryParser;
 import logic.SaleService;
 import logic.FileStorage;
+import javafx.scene.layout.GridPane;
 
 public class CheckoutController {
 
-    @FXML private TextArea availableArea;
+
     @FXML private TextField codeField;
     @FXML private TextField quantityField;
     @FXML private Label cartMessageLabel;
-
-    @FXML private TextArea cartArea;
+    @FXML private GridPane availableGrid;
+    @FXML private GridPane cartGrid;
 
     @FXML private Label totalLabel;
     @FXML private Label checkoutMessageLabel;
@@ -82,20 +82,22 @@ public class CheckoutController {
             table[i + 1][5] = discountNote;
         }
 
-        int[] widths = {6, 20, 5, 12, 12, 10};
-        String text = "";
+        cartGrid.getChildren().clear();
         for (int row = 0; row < table.length; row++) {
             for (int col = 0; col < table[row].length; col++) {
-                text = text + String.format("%-" + widths[col] + "s| ", table[row][col]);
+                Label cell = new Label(table[row][col]);
+                if (row == 0) {
+                    cell.setStyle("-fx-font-weight: bold;");
+                }
+                cartGrid.add(cell, col, row);
             }
-            text = text + "\n";
         }
 
         if (hasEngine && hasElectrical) {
-            text = text + "\nEngine + Electrical combo discount: extra 10% off total at checkout\n";
+            Label comboNote = new Label("Engine + Electrical combo discount: extra 10% off total at checkout");
+            comboNote.setStyle("-fx-font-style: italic;");
+            cartGrid.add(comboNote, 0, table.length, 6, 1);
         }
-
-        cartArea.setText(text);
     }
     private void refreshAvailableDisplay() {
         String[][] table = new String[sharedItems.size() + 1][5];
@@ -110,16 +112,16 @@ public class CheckoutController {
             table[i + 1][4] = "Rs." + p.getPrice();
         }
 
-        int[] widths = {6, 20, 10, 9, 10};
-        String text = "";
+        availableGrid.getChildren().clear();
         for (int row = 0; row < table.length; row++) {
             for (int col = 0; col < table[row].length; col++) {
-                text = text + String.format("%-" + widths[col] + "s| ", table[row][col]);
+                Label cell = new Label(table[row][col]);
+                if (row == 0) {
+                    cell.setStyle("-fx-font-weight: bold;");
+                }
+                availableGrid.add(cell, col, row);
             }
-            text = text + "\n";
         }
-
-        availableArea.setText(text);
     }
 
     @FXML
