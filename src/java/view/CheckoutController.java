@@ -51,21 +51,12 @@ public class CheckoutController {
         return null;
     }
 
-    private void refreshAvailableDisplay() {
-        String text = "Code | Item | Category | In Stock | Price\n";
-        for (int i = 0; i < sharedItems.size(); i++) {
-            SparePart p = (SparePart) sharedItems.get(i);
-            text = text + p.getCode() + " | " + p.getItem() + " | " + p.getCategory()
-                    + " | " + p.getQuantity() + " | Rs." + p.getPrice() + "\n";
-        }
-        availableArea.setText(text);
-    }
-
     private void refreshCartDisplay() {
-        String text = "Code | Item | Qty | Unit Price | Subtotal | Discount\n";
-
         boolean hasEngine = false;
         boolean hasElectrical = false;
+
+        String[][] table = new String[cart.size() + 1][6];
+        table[0] = new String[]{"Code", "Item", "Qty", "Unit Price", "Subtotal", "Discount"};
 
         for (int i = 0; i < cart.size(); i++) {
             PurchaseItem line = (PurchaseItem) cart.get(i);
@@ -80,15 +71,24 @@ public class CheckoutController {
                 discountNote = "5% bulk";
             }
 
-            if (part.getCategory().equals("ENGINE")) {
-                hasEngine = true;
-            }
-            if (part.getCategory().equals("ELECTRICAL")) {
-                hasElectrical = true;
-            }
+            if (part.getCategory().equals("ENGINE")) hasEngine = true;
+            if (part.getCategory().equals("ELECTRICAL")) hasElectrical = true;
 
-            text = text + part.getCode() + " | " + part.getItem() + " | " + quantity
-                    + " | Rs." + part.getPrice() + " | Rs." + subtotal + " | " + discountNote + "\n";
+            table[i + 1][0] = part.getCode();
+            table[i + 1][1] = part.getItem();
+            table[i + 1][2] = String.valueOf(quantity);
+            table[i + 1][3] = "Rs." + part.getPrice();
+            table[i + 1][4] = "Rs." + subtotal;
+            table[i + 1][5] = discountNote;
+        }
+
+        int[] widths = {6, 20, 5, 12, 12, 10};
+        String text = "";
+        for (int row = 0; row < table.length; row++) {
+            for (int col = 0; col < table[row].length; col++) {
+                text = text + String.format("%-" + widths[col] + "s| ", table[row][col]);
+            }
+            text = text + "\n";
         }
 
         if (hasEngine && hasElectrical) {
@@ -96,6 +96,30 @@ public class CheckoutController {
         }
 
         cartArea.setText(text);
+    }
+    private void refreshAvailableDisplay() {
+        String[][] table = new String[sharedItems.size() + 1][5];
+        table[0] = new String[]{"Code", "Item", "Category", "In Stock", "Price"};
+
+        for (int i = 0; i < sharedItems.size(); i++) {
+            SparePart p = (SparePart) sharedItems.get(i);
+            table[i + 1][0] = p.getCode();
+            table[i + 1][1] = p.getItem();
+            table[i + 1][2] = p.getCategory();
+            table[i + 1][3] = String.valueOf(p.getQuantity());
+            table[i + 1][4] = "Rs." + p.getPrice();
+        }
+
+        int[] widths = {6, 20, 10, 9, 10};
+        String text = "";
+        for (int row = 0; row < table.length; row++) {
+            for (int col = 0; col < table[row].length; col++) {
+                text = text + String.format("%-" + widths[col] + "s| ", table[row][col]);
+            }
+            text = text + "\n";
+        }
+
+        availableArea.setText(text);
     }
 
     @FXML

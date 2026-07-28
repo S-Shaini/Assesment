@@ -85,7 +85,7 @@ public class SaleServiceTest {
     @Test
     public void calculateCartTotal_appliesBulkDiscountThenSynergyDiscountOnTop() {
         SparePart enginePart = buildPart("P001", 100, 3, "ENGINE");
-        SparePart electricalPart = buildPart("P002", 100, 1, "ELECTRICAL"); // 100, no bulk
+        SparePart electricalPart = buildPart("P002", 100, 1, "ELECTRICAL");
         PurchaseItem[] cart = {new PurchaseItem(enginePart, 3), new PurchaseItem(electricalPart, 1)};
         assertEquals(346.5, service.calculateCartTotal(cart), 0.001);
     }

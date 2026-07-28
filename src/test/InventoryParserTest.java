@@ -8,6 +8,7 @@ public class InventoryParserTest {
     private InventoryParser parser = new InventoryParser();
 
     @Test
+
     public void splitData_handlesPipeDelimiter() {
         String[] values = parser.splitData("P002|TVS King Brake Pad|TVS|1250|8|Brakes|12/05/2023|brakepad.png");
 
@@ -82,13 +83,11 @@ public class InventoryParserTest {
 
         assertNotNull(part);
         assertEquals(850.0, part.getPrice(), 0.0001);
-        // Category capitalisation must be normalised so grouping/sorting works.
         assertEquals("ELECTRICAL", part.getCategory());
     }
 
     @Test
     public void createSparePart_missingBrandDefaultsToUnknownInsteadOfDroppingRecord() {
-        // Matches legacy record P010, which has no brand between the delimiters.
         String[] values = {"P010", "Rear View Mirror", "", "800.00", "45", "Bodywork", "10/10/2023", "mirror.png"};
         SparePart part = parser.createSparePart(values);
 
